@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Vinoteca - Detalles del Producto</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#dc1829",
+                        "background-light": "#f8f6f6",
+                        "background-dark": "#211112",
+                    },
+                    fontFamily: {
+                        "display": ["Work Sans"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display">
+<div class="relative flex h-auto min-h-screen w-full flex-col overflow-x-hidden">
+<!-- TopNavBar -->
+<header class="sticky top-0 z-50 flex items-center justify-between whitespace-nowrap border-b border-white/10 bg-background-light dark:bg-background-dark/80 px-4 py-3 backdrop-blur-sm sm:px-6 lg:px-8">
+<div class="flex items-center gap-8">
+<div class="flex items-center gap-4 text-black dark:text-white">
+<span class="material-symbols-outlined text-primary text-3xl">wine_bar</span>
+<h2 class="text-black dark:text-white text-xl font-bold leading-tight tracking-[-0.015em]">Vinoteca</h2>
+</div>
+<nav class="hidden items-center gap-9 lg:flex">
+<a class="text-black/80 dark:text-white/80 hover:text-primary dark:hover:text-primary text-sm font-medium leading-normal transition-colors" href="#">Vinos Tintos</a>
+<a class="text-black/80 dark:text-white/80 hover:text-primary dark:hover:text-primary text-sm font-medium leading-normal transition-colors" href="#">Vinos Blancos</a>
+<a class="text-black/80 dark:text-white/80 hover:text-primary dark:hover:text-primary text-sm font-medium leading-normal transition-colors" href="#">Espumantes</a>
+<a class="text-black/80 dark:text-white/80 hover:text-primary dark:hover:text-primary text-sm font-medium leading-normal transition-colors" href="#">Bodegas</a>
+<a class="text-black/80 dark:text-white/80 hover:text-primary dark:hover:text-primary text-sm font-medium leading-normal transition-colors" href="#">Ofertas</a>
+</nav>
+</div>
+<div class="flex flex-1 items-center justify-end gap-2 sm:gap-4">
+<label class="relative hidden sm:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-black/40 dark:text-white/40">search</span>
+<input class="form-input w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-black dark:text-white focus:outline-0 focus:ring-2 focus:ring-primary border border-black/10 dark:border-white/10 bg-black/5 dark:bg-white/5 h-10 placeholder:text-black/40 dark:placeholder:text-white/40 pl-10 pr-4 text-sm font-normal" placeholder="Buscar vino..." value=""/>
+</label>
+<div class="flex gap-1 sm:gap-2">
+<button class="flex h-10 w-10 cursor-pointer items-center justify-center overflow-hidden rounded-lg bg-transparent hover:bg-black/5 dark:hover:bg-white/5 text-black dark:text-white transition-colors">
+<span class="material-symbols-outlined text-2xl">favorite_border</span>
+</button>
+<button class="flex h-10 w-10 cursor-pointer items-center justify-center overflow-hidden rounded-lg bg-transparent hover:bg-black/5 dark:hover:bg-white/5 text-black dark:text-white transition-colors">
+<span class="material-symbols-outlined text-2xl">shopping_cart</span>
+</button>
+</div>
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10" data-alt="Avatar de usuario" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAtMDXYOj9WojsmvX3cPlx9vQ3GuA0g1KcJCQbozrEex5DU_TLsFmTbOOZZQiOh8SnU-CoH4Sp8qa7tgJ_WiEqhvv_JTW3GIiYfyhJj_LIZWgw2hQwcDJwog5N-0RhuNWBFgJAz4MpFUuO6IrCV-1EmEhfjUPMIVAV5RoWpaniexc3w69ezotvZyFMg56xQIuubhQS8niw68AbE-1V3Uz0d1SNybJqn0VOXYQQKwDvDuOIG3xdZjyMH5ihcV8Wrxd__XzyHp7wUS47M");'></div>
+</div>
+</header>
+<main class="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+<!-- Breadcrumbs -->
+<div class="flex flex-wrap gap-2 mb-8">
+<a class="text-black/60 dark:text-white/60 hover:text-primary dark:hover:text-primary text-sm font-medium leading-normal transition-colors" href="#">Inicio</a>
+<span class="text-black/60 dark:text-white/60 text-sm font-medium leading-normal">/</span>
+<a class="text-black/60 dark:text-white/60 hover:text-primary dark:hover:text-primary text-sm font-medium leading-normal transition-colors" href="#">Vinos Tintos</a>
+<span class="text-black/60 dark:text-white/60 text-sm font-medium leading-normal">/</span>
+<a class="text-black/60 dark:text-white/60 hover:text-primary dark:hover:text-primary text-sm font-medium leading-normal transition-colors" href="#">Malbec</a>
+<span class="text-black/60 dark:text-white/60 text-sm font-medium leading-normal">/</span>
+<span class="text-black dark:text-white text-sm font-medium leading-normal">Finca Las Moras Malbec</span>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 xl:gap-16">
+<!-- Left Column: Image Gallery -->
+<div class="flex flex-col gap-4">
+<div class="w-full bg-center bg-no-repeat bg-contain aspect-square rounded-xl bg-black/5 dark:bg-white/5 p-4" data-alt="Botella de vino Finca Las Moras Malbec" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuB6-6Jj1Um43VwqBOYLWO7jVwyzM76uzem7dYAhPsEKylaJLmFIsKSw4WsCsG-HcnR2HWTwiiOKZ1iiWzzfFjkU_71B4QEuZkQVamht5zbWQzZZg0iApscKJwiTqKyMARkbFD9_xuunH4Gl625Llj2NVUStlQj6UqbcmhIltvTai32seTG2OMIJuR_RLWeYj62mP-TudePD1ULZOK171WE3ngZK1IrdUNBuENq2yuXBKtsr_oOkxasKnts0vBBxBB0JDxrB9UupwPnY");'></div>
+<div class="grid grid-cols-4 gap-4">
+<div class="w-full bg-center bg-no-repeat bg-cover aspect-square rounded-lg cursor-pointer ring-2 ring-primary" data-alt="Vista de cerca de la etiqueta del vino" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBdi37ejPGR6M5xo3puon2Q9hOVN6GqZJWhidV3jNCg71NxW_GA3AFMdikx1UD1CwwEOeZkTb3dSuGAGOaWCZzeTzfbr9vFMnrvWMND0r8yp3RrviDl8wDOsZI-WvQYAUJsfky9rzLTKnZ-Rcg991IC8OCVDw1USCvk0AxNNzMTrwpHgBz7oXUu_G3sam-JSqNBrYdavc_jCeCX26evuMPU5ABANzNb01Sr6ExyLjRgQX5NCtzL4HBZlbrnwuGer2RjkeL5Zh-GqMwn");'></div>
+<div class="w-full bg-center bg-no-repeat bg-cover aspect-square rounded-lg cursor-pointer opacity-70 hover:opacity-100 transition-opacity" data-alt="Vino servido en una copa" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDZW2Pklf1VC0ueVb-9uB_5363rPoAarq-H1G6viwzNdWrW3_gACVxh6khP39xpS4nNzGO4C9_cUY-TQJg_HkHuAeUvUumXh0LB8o1RvK-LTkCgtk3H03eN55etmtkNkr-7-WhV4jJflMAFO_bnAf0edQcBO6q15VUix3Shf5pd4KnQXpxC3ARlEsZsahMcxBdbAuNJI4MlTftV_hhuRSl86pVlNLvZTaAvWZSszp63mxJE8CpgWF5gP5HlNoYv9xBN8mBRI64c8NnS");'></div>
+<div class="w-full bg-center bg-no-repeat bg-cover aspect-square rounded-lg cursor-pointer opacity-70 hover:opacity-100 transition-opacity" data-alt="Vista trasera de la botella de vino" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuByx1y16fyOAn5DQpeVYgwHxfz3Vhkmqn8NpAuauFl12VidYybr6HbQdX9USnWU6PKBFME1u5oKV4oz27tFxUEqWPbPtMIMbh3Izg1M-KlU3BxXlPlPbOj7FEwPm5Pvou_GT1TmlWyDLh2bM0Fka7R3Ki7vQMJIKESO7m33_GBFaiJn47O1m4Jzpgc2vM2AUrGhPNg1QcaLnJo4rlE0Dm-eHHSyHJhaWoOTXX3HU1m-ZsoHloBGMmp43LERERKLZIjbqJVZqEzmXLX9");'></div>
+<div class="w-full bg-center bg-no-repeat bg-cover aspect-square rounded-lg cursor-pointer opacity-70 hover:opacity-100 transition-opacity" data-alt="Corcho del vino" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDgnjktFr4XS8uJzUpbRIGGdp2dP7TaRr4pi0PvaLHp5SKqmvcBKpvFnC0DSmu58zPiZQfgNd8M3AIkrLEpY203CzzdpA6jVyfzQGh2ZkFnOmxmtAMt4FG0OxHzZWtgM3DTycNQNVt-ihYCE6Xt0DyLC6S4e1gg-fiN64zOgqUxiGFsINIcG1Y3sw4UwfYcmrref8uep_SC72KyMgvho6cu1kFX1pTK9kiRLDROPSFRqyG6TSoy45u7cAAox7yQaKzkyaUjM65tY4Cw");'></div>
+</div>
+</div>
+<!-- Right Column: Product Info & Actions -->
+<div class="flex flex-col gap-6">
+<!-- Header -->
+<div class="flex flex-col gap-2">
+<p class="text-sm font-semibold text-primary uppercase tracking-wider">Bodega Finca Las Moras</p>
+<h1 class="text-black dark:text-white text-3xl sm:text-4xl font-black leading-tight tracking-tight">Finca Las Moras Malbec</h1>
+</div>
+<!-- Chips/Tags -->
+<div class="flex gap-3 flex-wrap">
+<div class="flex h-8 shrink-0 items-center justify-center gap-x-2 rounded-full bg-primary/20 px-4">
+<p class="text-primary text-sm font-medium leading-normal">Tinto</p>
+</div>
+<div class="flex h-8 shrink-0 items-center justify-center gap-x-2 rounded-full bg-primary/20 px-4">
+<p class="text-primary text-sm font-medium leading-normal">2022</p>
+</div>
+</div>
+<!-- Pricing and Stock -->
+<div class="flex flex-col gap-4 border-y border-black/10 dark:border-white/10 py-6">
+<div class="flex items-baseline gap-4">
+<span class="text-4xl font-bold text-black dark:text-white">$3,500.00</span>
+<span class="text-lg font-medium text-black/50 dark:text-white/50 line-through">$4,200.00</span>
+<span class="rounded-full bg-primary/20 px-3 py-1 text-sm font-bold text-primary">-20%</span>
+</div>
+<p class="text-sm font-medium text-green-500 flex items-center gap-2">
+<span class="material-symbols-outlined text-base">check_circle</span>
+                            En stock
+                        </p>
+</div>
+<!-- Actions -->
+<div class="flex flex-col sm:flex-row gap-4">
+<div class="flex items-center rounded-lg border border-black/10 dark:border-white/10">
+<button class="px-4 py-3 text-black/60 dark:text-white/60 hover:text-primary dark:hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-xl">remove</span>
+</button>
+<span class="px-4 text-lg font-bold text-black dark:text-white">1</span>
+<button class="px-4 py-3 text-black/60 dark:text-white/60 hover:text-primary dark:hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-xl">add</span>
+</button>
+</div>
+<button class="flex-1 flex h-14 w-full cursor-pointer items-center justify-center overflow-hidden rounded-lg bg-primary text-white gap-2 text-base font-bold leading-normal tracking-[0.015em] hover:bg-primary/90 transition-colors">
+<span class="material-symbols-outlined">add_shopping_cart</span> Agregar al carrito
+                        </button>
+</div>
+<!-- Accordion for details -->
+<div class="flex flex-col gap-2 pt-4">
+<details class="group rounded-lg bg-black/5 dark:bg-white/5" open="">
+<summary class="flex cursor-pointer items-center justify-between p-4 font-bold text-black dark:text-white">
+                               Descripción
+                               <span class="material-symbols-outlined transition-transform duration-300 group-open:rotate-180">expand_more</span>
+</summary>
+<div class="p-4 pt-0 text-black/80 dark:text-white/80 text-sm leading-relaxed">
+                               Un Malbec expresivo y equilibrado, proveniente de los valles de San Juan. Presenta un color rojo violáceo intenso y aromas a frutos rojos maduros, con notas de vainilla y chocolate aportadas por su paso por madera.
+                           </div>
+</details>
+<details class="group rounded-lg bg-black/5 dark:bg-white/5">
+<summary class="flex cursor-pointer items-center justify-between p-4 font-bold text-black dark:text-white">
+                               Notas de Cata
+                               <span class="material-symbols-outlined transition-transform duration-300 group-open:rotate-180">expand_more</span>
+</summary>
+<div class="p-4 pt-0 text-black/80 dark:text-white/80 text-sm leading-relaxed">
+                               En boca es suave, con taninos dulces y un final persistente y agradable. Ideal para acompañar carnes rojas y pastas con salsas intensas.
+                           </div>
+</details>
+<details class="group rounded-lg bg-black/5 dark:bg-white/5">
+<summary class="flex cursor-pointer items-center justify-between p-4 font-bold text-black dark:text-white">
+                               Ficha Técnica
+                               <span class="material-symbols-outlined transition-transform duration-300 group-open:rotate-180">expand_more</span>
+</summary>
+<div class="p-4 pt-0 text-black/80 dark:text-white/80 text-sm leading-relaxed">
+<p><strong>Región:</strong> Valle de Tulum, San Juan, Argentina</p>
+<p><strong>Variedad:</strong> 100% Malbec</p>
+<p><strong>Alcohol:</strong> 13.5%</p>
+</div>
+</details>
+</div>
+</div>
+</div>
+<!-- Recommendations Section -->
+<div class="mt-16 sm:mt-24">
+<h3 class="text-2xl sm:text-3xl font-bold text-black dark:text-white mb-8">Otros clientes también compraron</h3>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+<!-- Product Card 1 -->
+<div class="flex flex-col gap-4 rounded-xl bg-black/5 dark:bg-white/5 p-4 group">
+<div class="w-full bg-center bg-no-repeat bg-contain aspect-[3/4] rounded-lg bg-white dark:bg-black/20" data-alt="Botella de vino Rutini Cabernet Malbec" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBDGqf5xCtIPxd8b6MQ92NfsFaegj8BQL84ULU7IWC1476aX1_c-aJ5lkaDQ7HccSV_66un2IIB-4YaODSE2jtWBav8oYjFZAJWyxHLCHtW1EnUa1QZ3ZNUfxGR5X-4QWZRrnJwJU6uQT1myOwA1ezkLBx8lVWlKLLlu-Ddr1XdSF0sj9NwM_QCNHXvpK5LLwzyLE1NUqtOGUViKljUAbvT-vb40aaBCxeUoZGn04mmHEYmo-N9AjLR9qePzJb4ndOLyuYp1ayobfon");'></div>
+<div class="flex flex-col items-start gap-2">
+<p class="text-sm font-medium text-black/60 dark:text-white/60">Rutini Wines</p>
+<h4 class="font-bold text-black dark:text-white text-lg group-hover:text-primary transition-colors">Rutini Cabernet Malbec</h4>
+<p class="font-bold text-black dark:text-white text-xl">$5,200.00</p>
+</div>
+</div>
+<!-- Product Card 2 -->
+<div class="flex flex-col gap-4 rounded-xl bg-black/5 dark:bg-white/5 p-4 group">
+<div class="w-full bg-center bg-no-repeat bg-contain aspect-[3/4] rounded-lg bg-white dark:bg-black/20" data-alt="Botella de vino El Enemigo Chardonnay" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAmv3M5xtny-e4Sp9jyPXDQzM4RlAGNEqlSxNaucl4kHRTlAhAlZTVyaGaOatz63zscTyNIrz2OZM-7p_-E6GzMDwxUjgBmtiF4ZaP-2Lr3V3RMiKqyDoJInI2_EuGc3gir773pxy5n6jhh00uFeg7NLyZh2m5hrzt9m4Zaano7TZ8YJY_cS1cEdm4o-h5YD4Cu3DRWlPeJOCEWDeOUtmkXIZQsMs9OD20hbjK2bexUAQfLHVCHNYqdQ2NDt_gFWI-5z_uEeoroaD_-");'></div>
+<div class="flex flex-col items-start gap-2">
+<p class="text-sm font-medium text-black/60 dark:text-white/60">Bodega Aleanna</p>
+<h4 class="font-bold text-black dark:text-white text-lg group-hover:text-primary transition-colors">El Enemigo Chardonnay</h4>
+<p class="font-bold text-black dark:text-white text-xl">$6,800.00</p>
+</div>
+</div>
+<!-- Product Card 3 -->
+<div class="flex flex-col gap-4 rounded-xl bg-black/5 dark:bg-white/5 p-4 group">
+<div class="w-full bg-center bg-no-repeat bg-contain aspect-[3/4] rounded-lg bg-white dark:bg-black/20" data-alt="Botella de vino Catena Zapata Malbec Argentino" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDYdZ9L9y0ejo5RibPSo3aMlWRHKl-bVtCxEyWDqkQRQwVuJlO1_w5q5zLgXgiSycKenP5VTp7DfJR13VoHdb3wZU_e-sn9OhZnBBA1iO4EwL3HVQ3ko4X0dNtPWrj_Pb7TNjBRJ5hsgI7eM35MsskxXg2nc8aVNJ5cKmMNq_tGSaynwmI3rV-uAssiPhel-TKNNdVC053-ZU_zYkqwYZRsT6c4wZEwt2sRhj1bQX7tNsWYOBZu6u4-BBTbJZNRfhI2LyNwX9K0P_fz");'></div>
+<div class="flex flex-col items-start gap-2">
+<p class="text-sm font-medium text-black/60 dark:text-white/60">Catena Zapata</p>
+<h4 class="font-bold text-black dark:text-white text-lg group-hover:text-primary transition-colors">Catena Zapata Malbec Argentino</h4>
+<p class="font-bold text-black dark:text-white text-xl">$15,000.00</p>
+</div>
+</div>
+<!-- Product Card 4 -->
+<div class="flex flex-col gap-4 rounded-xl bg-black/5 dark:bg-white/5 p-4 group">
+<div class="w-full bg-center bg-no-repeat bg-contain aspect-[3/4] rounded-lg bg-white dark:bg-black/20" data-alt="Botella de vino Trumpeter Malbec" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAGgqwuPFA9G9IpvzXHlvKFSvjAdbpcWxlg1EEITDXqMcTbRplxWhfz4UqfSRrQ_KM-AKycuhDCDfn7S1OADfuNutoFQnJxkP2dVuIr6cc0nKk7VDYTi4SeM-CnNitnkpvgHPqc30HrmWPi43c5aUDznQY-MR-PKHuLXq6e0D9guY8jrlrs7kHgQr3RFA9nWS-hc04DtVO4ywMFYlC5hNSgUj6iBjNXFOA3jp-74MXIeOBq_vHlKXChAwigRN8du-cb0H4xfxLgqdjU");'></div>
+<div class="flex flex-col items-start gap-2">
+<p class="text-sm font-medium text-black/60 dark:text-white/60">Bodega La Rural</p>
+<h4 class="font-bold text-black dark:text-white text-lg group-hover:text-primary transition-colors">Trumpeter Malbec</h4>
+<p class="font-bold text-black dark:text-white text-xl">$4,100.00</p>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

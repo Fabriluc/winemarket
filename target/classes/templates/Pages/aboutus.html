@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+  <th:block th:replace="layout :: layout (~{::title}, ~{::content})">
+    <!-- fixed: remove escaped closing tag -->
+    <title th:fragment="title">Bodega Legacy - Our Story</title>
+
+    <div th:fragment="content">
+
+<div class="relative flex h-auto min-h-screen w-full flex-col group/design-root overflow-x-hidden">
+<div class="layout-container flex h-full grow flex-col">
+<div class="flex flex-1 justify-center py-5">
+<div class="layout-content-container flex flex-col w-full max-w-6xl flex-1 px-4 md:px-10 lg:px-0">
+<header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-gray-200/20 dark:border-white/10 px-6 py-4">
+<div class="flex items-center gap-4 text-black dark:text-white">
+<div class="size-6 text-primary">
+<svg fill="none" viewbox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+<path d="M13.8261 30.5736C16.7203 29.8826 20.2244 29.4783 24 29.4783C27.7756 29.4783 31.2797 29.8826 34.1739 30.5736C36.9144 31.2278 39.9967 32.7669 41.3563 33.8352L24.8486 7.36089C24.4571 6.73303 23.5429 6.73303 23.1514 7.36089L6.64374 33.8352C8.00331 32.7669 11.0856 31.2278 13.8261 30.5736Z" fill="currentColor"></path>
+<path clip-rule="evenodd" d="M39.998 35.764C39.9944 35.7463 39.9875 35.7155 39.9748 35.6706C39.9436 35.5601 39.8949 35.4259 39.8346 35.2825C39.8168 35.2403 39.7989 35.1993 39.7813 35.1602C38.5103 34.2887 35.9788 33.0607 33.7095 32.5189C30.9875 31.8691 27.6413 31.4783 24 31.4783C20.3587 31.4783 17.0125 31.8691 14.2905 32.5189C12.0012 33.0654 9.44505 34.3104 8.18538 35.1832C8.17384 35.2075 8.16216 35.233 8.15052 35.2592C8.09919 35.3751 8.05721 35.4886 8.02977 35.589C8.00356 35.6848 8.00039 35.7333 8.00004 35.7388C8.00004 35.739 8 35.7393 8.00004 35.7388C8.00004 35.7641 8.0104 36.0767 8.68485 36.6314C9.34546 37.1746 10.4222 37.7531 11.9291 38.2772C14.9242 39.319 19.1919 40 24 40C28.8081 40 33.0758 39.319 36.0709 38.2772C37.5778 37.7531 38.6545 37.1746 39.3151 36.6314C39.9006 36.1499 39.9857 35.8511 39.998 35.764ZM4.95178 32.7688L21.4543 6.30267C22.6288 4.4191 25.3712 4.41909 26.5457 6.30267L43.0534 32.777C43.0709 32.8052 43.0878 32.8338 43.104 32.8629L41.3563 33.8352C43.104 32.8629 43.1038 32.8626 43.104 32.8629L43.1051 32.865L43.1065 32.8675L43.1101 32.8739L43.1199 32.8918C43.1276 32.906 43.1377 32.9246 43.1497 32.9473C43.1738 32.9925 43.2062 33.0545 43.244 33.1299C43.319 33.2792 43.4196 33.489 43.5217 33.7317C43.6901 34.1321 44 34.9311 44 35.7391C44 37.4427 43.003 38.7775 41.8558 39.7209C40.6947 40.6757 39.1354 41.4464 37.385 42.0552C33.8654 43.2794 29.133 44 24 44C18.867 44 14.1346 43.2794 10.615 42.0552C8.86463 41.4464 7.30529 40.6757 6.14419 39.7209C4.99695 38.7775 3.99999 37.4427 3.99999 35.7391C3.99999 34.8725 4.29264 34.0922 4.49321 33.6393C4.60375 33.3898 4.71348 33.1804 4.79687 33.0311C4.83898 32.9556 4.87547 32.8935 4.9035 32.8471C4.91754 32.8238 4.92954 32.8043 4.93916 32.7889L4.94662 32.777L4.95178 32.7688ZM35.9868 29.004L24 9.77997L12.0131 29.004C12.4661 28.8609 12.9179 28.7342 13.3617 28.6282C16.4281 27.8961 20.0901 27.4783 24 27.4783C27.9099 27.4783 31.5719 27.8961 34.6383 28.6282C35.082 28.7342 35.5339 28.8609 35.9868 29.004Z" fill="currentColor" fill-rule="evenodd"></path>
+</svg>
+</div>
+<h2 class="text-black dark:text-white text-lg font-bold leading-tight tracking-[-0.015em]">Bodega Legacy</h2>
+</div>
+<div class="hidden md:flex flex-1 justify-end gap-8">
+<div class="flex items-center gap-9">
+<a class="text-gray-700 dark:text-gray-300 text-sm font-medium leading-normal hover:text-primary dark:hover:text-primary" href="#">Home</a>
+<a class="text-gray-700 dark:text-gray-300 text-sm font-medium leading-normal hover:text-primary dark:hover:text-primary" href="#">Wines</a>
+<a class="text-primary dark:text-primary text-sm font-bold leading-normal" href="#">Our Story</a>
+<a class="text-gray-700 dark:text-gray-300 text-sm font-medium leading-normal hover:text-primary dark:hover:text-primary" href="#">Visit Us</a>
+<a class="text-gray-700 dark:text-gray-300 text-sm font-medium leading-normal hover:text-primary dark:hover:text-primary" href="#">Contact</a>
+</div>
+<div class="flex gap-2">
+<button class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-primary text-white text-sm font-bold leading-normal tracking-[0.015em]">
+<span class="truncate">Shop Now</span>
+</button>
+<button class="flex max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 bg-gray-100 dark:bg-white/10 text-gray-800 dark:text-white gap-2 text-sm font-bold leading-normal tracking-[0.015em] min-w-0 px-2.5">
+<span class="material-symbols-outlined text-xl">search</span>
+</button>
+<button class="flex max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 bg-gray-100 dark:bg-white/10 text-gray-800 dark:text-white gap-2 text-sm font-bold leading-normal tracking-[0.015em] min-w-0 px-2.5">
+<span class="material-symbols-outlined text-xl">person</span>
+</button>
+<button class="flex max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 bg-gray-100 dark:bg-white/10 text-gray-800 dark:text-white gap-2 text-sm font-bold leading-normal tracking-[0.015em] min-w-0 px-2.5">
+<span class="material-symbols-outlined text-xl">shopping_cart</span>
+</button>
+</div>
+</div>
+<div class="md:hidden">
+<button class="flex max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 bg-gray-100 dark:bg-white/10 text-gray-800 dark:text-white gap-2 text-sm font-bold leading-normal tracking-[0.015em] min-w-0 px-2.5">
+<span class="material-symbols-outlined text-xl">menu</span>
+</button>
+</div>
+</header>
+<main class="flex flex-col gap-12 md:gap-20">
+<div class="@container mt-12">
+<div class="@[480px]:p-4">
+<div class="flex min-h-[600px] flex-col gap-6 bg-cover bg-center bg-no-repeat @[480px]:gap-8 @[480px]:rounded-xl items-center justify-center p-8 text-center" data-alt="Expansive view of a sun-drenched vineyard with rows of grapevines leading to a rustic winery building in the distance." style='background-image: linear-gradient(rgba(0, 0, 0, 0.2) 0%, rgba(0, 0, 0, 0.5) 100%), url("https://lh3.googleusercontent.com/aida-public/AB6AXuDlFGYCZOvVVp6OOMaubptUXU-bnqIPn8Kvg9GtulQkc6SZs-DpwEk_mtiM3K1hakn7PoAFGahUoUGsNRbAp1TQZi6IBrrOe52bsfdhshQ7TOBJno1z5Fsg_nC4UIwfENdm3uJz0jPWYB_IQ2SdvNgCw_yQLA7Pg-kHVqAMhtwMFvs77h2WCBeEWz_9MnxUN7I4fsRtTIfRP2s-bjpTTfZ4jvU0V0pSsIy-eWAMzWEa1gAria5YHAzO7ddAsOlVt6R1v0fHL3VEn_sJ");'>
+<div class="flex flex-col gap-4 max-w-2xl">
+<h1 class="text-white text-4xl font-black leading-tight tracking-[-0.033em] @[480px]:text-6xl @[480px]:font-black @[480px]:leading-tight @[480px]:tracking-[-0.033em]">
+                        Our Legacy: A Story in Every Bottle
+                    </h1>
+<h2 class="text-white text-base font-normal leading-normal @[480px]:text-lg @[480px]:font-normal @[480px]:leading-normal">
+                        Discover the passion, tradition, and terroir that define our winemaking journey from the heart of the valley.
+                    </h2>
+</div>
+</div>
+</div>
+</div>
+<section class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+<div>
+<h2 class="text-charcoal-gray dark:text-cream text-3xl font-bold leading-tight tracking-[-0.015em] px-4 pb-3 pt-5">The History of Our Vineyard</h2>
+<div class="grid grid-cols-[40px_1fr] gap-x-4 px-4">
+<div class="flex flex-col items-center gap-1 pt-3">
+<div class="text-primary dark:text-primary/80"><span class="material-symbols-outlined text-3xl">grass</span></div>
+<div class="w-[1.5px] bg-gray-300 dark:bg-white/20 h-2 grow"></div>
+</div>
+<div class="flex flex-1 flex-col py-3">
+<p class="text-charcoal-gray dark:text-cream text-lg font-medium leading-normal">The Foundation</p>
+<p class="text-charcoal-gray/70 dark:text-cream/70 text-base font-normal leading-normal">1958</p>
+</div>
+<div class="flex flex-col items-center gap-1">
+<div class="w-[1.5px] bg-gray-300 dark:bg-white/20 h-2"></div>
+<div class="text-primary dark:text-primary/80"><span class="material-symbols-outlined text-3xl">agriculture</span></div>
+<div class="w-[1.5px] bg-gray-300 dark:bg-white/20 h-2 grow"></div>
+</div>
+<div class="flex flex-1 flex-col py-3">
+<p class="text-charcoal-gray dark:text-cream text-lg font-medium leading-normal">First Harvest</p>
+<p class="text-charcoal-gray/70 dark:text-cream/70 text-base font-normal leading-normal">1962</p>
+</div>
+<div class="flex flex-col items-center gap-1">
+<div class="w-[1.5px] bg-gray-300 dark:bg-white/20 h-2"></div>
+<div class="text-primary dark:text-primary/80"><span class="material-symbols-outlined text-3xl">handshake</span></div>
+<div class="w-[1.5px] bg-gray-300 dark:bg-white/20 h-2 grow"></div>
+</div>
+<div class="flex flex-1 flex-col py-3">
+<p class="text-charcoal-gray dark:text-cream text-lg font-medium leading-normal">Generational Handover</p>
+<p class="text-charcoal-gray/70 dark:text-cream/70 text-base font-normal leading-normal">1995</p>
+</div>
+<div class="flex flex-col items-center gap-1 pb-3">
+<div class="w-[1.5px] bg-gray-300 dark:bg-white/20 h-2"></div>
+<div class="text-primary dark:text-primary/80"><span class="material-symbols-outlined text-3xl">military_tech</span></div>
+</div>
+<div class="flex flex-1 flex-col py-3">
+<p class="text-charcoal-gray dark:text-cream text-lg font-medium leading-normal">International Acclaim</p>
+<p class="text-charcoal-gray/70 dark:text-cream/70 text-base font-normal leading-normal">2010</p>
+</div>
+</div>
+</div>
+<div class="px-4">
+<img alt="Close-up of a hand gently holding a bunch of ripe, dark purple grapes on the vine." class="rounded-xl w-full h-full object-cover aspect-[4/5]" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD5MJhAgUsIn82g2lZoHUhg5oFrJ6HlCXUm934xuSMSWYgiLxZIaI3j6NnpGpJ0xUYBSbwC3OtInNGfwzDXkH60Nx_v0WBNtiPx46LcAkNSuuX1osgNDMeQguWIC6M5uBlwmhYGF_qn1l3HSgpVjw0t0wgRzK2lbIkqyLdNiZQTN6T7fGF77t8iAeQcA19Rn_QnEwUNn6sVlxhYxtYyTqSDnjF1uHBBypSxx4Ck5q_5_fGbPifffayGnV_CjbxtmNrsLQq7PcmqD3ee"/>
+</div>
+</section>
+<section class="text-center py-12 px-4 bg-gray-100/50 dark:bg-white/5 rounded-xl">
+<div class="max-w-3xl mx-auto">
+<span class="material-symbols-outlined text-5xl text-gold-ochre">format_quote</span>
+<blockquote class="mt-4 text-2xl md:text-3xl font-medium italic text-charcoal-gray dark:text-cream">
+                "Wine is bottled poetry. Our philosophy is simple: to respect the land, honor our heritage, and craft wines that tell the story of our vineyard with every sip."
+            </blockquote>
+<p class="mt-6 text-lg font-bold text-charcoal-gray dark:text-cream">- Alejandro Vera, Founder</p>
+</div>
+</section>
+<section>
+<h2 class="text-charcoal-gray dark:text-cream text-3xl font-bold leading-tight tracking-[-0.015em] px-4 pb-6 pt-5 text-center">A Visual Journey Through Our Craft</h2>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-4 px-4">
+<div class="col-span-2 row-span-2">
+<img alt="Rows of large oak barrels aging wine in a dimly lit, rustic cellar." class="rounded-xl object-cover w-full h-full" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDx2rmf54pz8GUn_3_h3NAi88nyQCjJpz0HsSBZATNurLAnA2p7ktayy_6IIfUwQsiinoNv2FK4G1pCrUOX37pxvB7RpauKufkTIHwGrXNPHXC1vUfhdYuBuL3Fcgdpo5zUjqwjviSj3Zi_vsqU34yLIn2Z9jv9LMXaGalwPjWqtDVCA8m8OikKv4jWLOVxcCZp_gcmeh-q-6zoHEhhjtcwXsQyE9rTkPQoIHTMeeNMhIuYgjfDL0x8OOA3Y1KPTptD_iLUiiwElHIn"/>
+</div>
+<div>
+<img alt="A glass of red wine being poured from a bottle, catching the light." class="rounded-xl object-cover w-full h-full aspect-square" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC-mEK_UDYj7eysqjv6RQBgQVZ0KJtiJSx-EIXH1vaeQBzWeOzzdSCXl72o4CSPoq5MYS0-z8tc1q38WrbIrqeHCvNznGBhJfnLCisjc1-_AKWsGZ9JCHdFRn9uJd3SedKwEeJx3fOexASiQ3e9jOs1YF5UVKJBJEL-Z9pmkL0QtJqcyFkNvWPpcNvC8L7J83OxfnD_1c0AmkqwXsAgbmS5yaHxLa376zEIePR_u5PyXBEMBt56EjYOBOJp32zHrfwSM_2QE8XRn1ya"/>
+</div>
+<div>
+<img alt="Close-up on a grape vine leaf with dewdrops in the early morning sun." class="rounded-xl object-cover w-full h-full aspect-square" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB-wJEDfBG5Go8aI975mIbhsmY9hcxw7gZ-OFqdlqD0GfKIijL9ZL1r0VHy9FyMcUBAqqovWUYUQF352EJK_ZV3UnJPmvRmtZ5Jk1MFQ5Rw393TXaB5Hoshk6SVsFxJxTGjfwPnvc3Hr3lMO5Fw8VowfAtOR3v62z5pdepRLxbudNaPVYt89qnlDk6CrKkEH7w3fParNNzR1Z3dyhC-EG4tK7GyckwkdZPbESYf8jDvcldrcWkpot0myNdF2rXx3LvV8A-M8WnPvnpa"/>
+</div>
+<div>
+<img alt="A collection of unlabeled wine bottles resting on their sides in a wine rack." class="rounded-xl object-cover w-full h-full aspect-square" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCWh0thuEPbzovjyUs0KasLCP1_-vV2CV-XEJNuXazo60BGiGJRktRmoY6ge-ypdaOx7YOx0Aw-15oLDxUQqMujJIxNg-st9pTkxkryic74RlEd5EY9CEkiwLuH6PtzAcJ7Zp_BW7MhoVm6g731l3V34hs4mIVYVgP7p17fdCnIpyT2fgDEqc9vHpo1Kl_qhvDotVTqVrNraaU8L65saYVQ2OlGeA09P4npQkwAX7eIVw3JERVeZXgsa024VQTxpNLckzoZI_dxzTvJ"/>
+</div>
+<div>
+<img alt="Two hands cupping rich, dark soil from the vineyard floor." class="rounded-xl object-cover w-full h-full aspect-square" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB6YKg7DbkTlIVfnAqMjn8OMxbU0JbrnYcmfn1uADKWmJ7kSAEJhYerL9zrQYl5Kt1c8HREuyIeXubNfycWwhn4iguf_zOUS7kcGuFsJqBtxYdxEUy9HPKSkYnuVbBHtgFE2q8dppJl7IsYJABfHcJmLpiqTOuNw56RIZxudJi9ucIHOcQuW5ZBXI_Qctxw93sS6KKkXHF4jPHcOcM8UPo2imtRteoknbncTovxkfLkF2Zz6RfjFYkaBZDjfFb1voNEDvkHXDyU6TY0"/>
+</div>
+</div>
+</section>
+<section>
+<h2 class="text-charcoal-gray dark:text-cream text-3xl font-bold leading-tight tracking-[-0.015em] px-4 pb-8 pt-5 text-center">Meet Our Team</h2>
+<div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8 px-4">
+<div class="flex flex-col items-center text-center">
+<img alt="Portrait of a smiling middle-aged man with short dark hair, wearing a casual shirt." class="w-48 h-48 rounded-full object-cover mb-4 border-4 border-gold-ochre/50" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA1qNcmomw5l_rgzf95XJPpeTtmqCwOWmAWt92-SAEJHdZY56yxp8dS-6sG9ykxtU3Hmbd3d1Kax2XjYKdhl9fURIIOCM_JVuOkWlu-s3eOocSXdpWA58BaGShjeGzwjhFp7mLzsBObgq00pOHGK6_TSRX1b2pmgREuS0iDaf_PhOrYO4V9k-8MV0c-3o7BeOyqNcMhs2sCPEakUztamiqms9AFnCwb3eqCMxEZy27bQkQhbL6VLjnKFBRpjyyzY7WC0jGN2MYKHciV"/>
+<h3 class="text-xl font-bold text-charcoal-gray dark:text-cream">Isabella Rossi</h3>
+<p class="text-primary font-semibold">Head Winemaker</p>
+<p class="text-charcoal-gray/80 dark:text-cream/80 mt-2 text-sm max-w-xs">With a legacy of winemaking in her family, Isabella combines traditional methods with innovative techniques to create our signature blends.</p>
+</div>
+<div class="flex flex-col items-center text-center">
+<img alt="Portrait of a woman with curly hair, smiling warmly at the camera." class="w-48 h-48 rounded-full object-cover mb-4 border-4 border-gold-ochre/50" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDkA3jIrO9mihxUAW8vHFg7XRAErKc94V_Zv6bk1Hpxi38vnGCGk0DHWtca4tQmCr2L7vB0ECp6B1UzCKDOBxzZ9yjFePelo6RIxqchyfA-4cCeBsCeWEzpGvbtIZJtuhnRf_YBD3R6HfhodbZvxk4SK0AJpC3J0jaiwmu8ZPwJpoopqD9dMb4gsYYKOFkB7JwSBeGK8T-AjkFmSh-Et5Kt5-LMlCAd4AlntZXCREKYVJJ2OOXg4BUF2trjHkdti79mapO_R4m4zrPW"/>
+<h3 class="text-xl font-bold text-charcoal-gray dark:text-cream">Marco Bianchi</h3>
+<p class="text-primary font-semibold">Vineyard Manager</p>
+<p class="text-charcoal-gray/80 dark:text-cream/80 mt-2 text-sm max-w-xs">Marco's passion is the earth. He oversees the health and cultivation of our vines, ensuring only the highest quality grapes are harvested.</p>
+</div>
+<div class="flex flex-col items-center text-center">
+<img alt="Portrait of a young man with glasses and a friendly expression, wearing a sweater." class="w-48 h-48 rounded-full object-cover mb-4 border-4 border-gold-ochre/50" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAg93OubMN-PbbIAPNWuaRSAYceZbQLvg4V_UZk4SB8_aiVtK9syJQ-HHAPA-Fo-QnTvI7Fg-oTpj2ZtAdGDJna9wkgaBIexifhOUGPua9w-XBKhcWyqRy_0s_4Alf4uoMvIxlGv5pjOAyl5feCcpcuq2eYk_ST3HeTp2SgbvfNDlu_Oqm3zpITfxByA-G9kdjnSormAvZ7nTrlRm201KbpUy038l8rQWx1Uv8jYTZeuGxaNVzsw152biLBZz9usWCxfyW-UvaBlQoa"/>
+<h3 class="text-xl font-bold text-charcoal-gray dark:text-cream">Elena Greco</h3>
+<p class="text-primary font-semibold">Sommelier &amp; Host</p>
+<p class="text-charcoal-gray/80 dark:text-cream/80 mt-2 text-sm max-w-xs">Elena is the face of our winery. Her expertise and warm hospitality guide our visitors through unforgettable tasting experiences.</p>
+</div>
+</div>
+</section>
+<section class="my-12">
+<div class="flex flex-col items-center justify-center gap-6 bg-cover bg-center bg-no-repeat rounded-xl py-20 px-8 text-center" data-alt="A warmly lit wine cellar filled with aged bottles and tasting glasses on a wooden table." style='background-image: linear-gradient(rgba(33, 17, 18, 0.8) 0%, rgba(33, 17, 18, 0.8) 100%), url("https://lh3.googleusercontent.com/aida-public/AB6AXuC8cnqvrrl7AP-_Q0GbhvAGrT8WDeDknkx4xQaXXlbQB35xfE39Rm0nt4Q9j1DqGmKzUb2mZ5WK_57hZrT7z9nU2G36y61J5006cI1jnjGVjjJHAOr7xd4adodWrgh7xHsHyFIluR-XVOeD5nGprrs4Cmzce_ek50fu3Fj_OfgfoIZ-rvgpA2bEtDGg5weiXm-xk_R1S59IgKvZnvw5r1pvisc1JTmbZATFiWwAfV-ci5zBUrwOLYx_0Av4YKhsYqZeU91zg-X6NUxi");'>
+<h2 class="text-white text-4xl font-bold leading-tight tracking-[-0.015em]">Continue Your Journey</h2>
+<p class="text-white/80 max-w-xl">Our story is best told through our wines. Explore the collection and find the bottle that speaks to you.</p>
+<button class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-12 px-5 bg-primary text-white text-base font-bold leading-normal tracking-[0.015em]">
+<span class="truncate">Explore Our Wines</span>
+</button>
+</div>
+</section>
+</main>
+</div>
+</div>
+</div>
+</div>
+</body>
+    </div>
+  </th:block>
+</html>

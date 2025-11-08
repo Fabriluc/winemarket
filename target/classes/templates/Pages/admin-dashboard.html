@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+  <th:block th:replace="layout :: layout (~{::title}, ~{::content})">
+    <title th:fragment="title">VinoSelecto - Dashboard de Analíticas&lt;/title&gt;</title>
+
+    <div th:fragment="content">
+
+<div class="flex min-h-screen w-full">
+<!-- SideNavBar -->
+<aside class="flex w-64 flex-col bg-background-light dark:bg-[#221113] p-4 border-r border-gray-200 dark:border-[#653438]">
+<div class="flex flex-col gap-4">
+<div class="flex items-center gap-3">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10" data-alt="VinoSelecto company logo" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCYdxlv2Hh_PLN_ph9_cOAKnPYyGrIENaIzD9j76aLil-v6C75rfBwlEGQbcaQUJJocRW-KSJpd3x3Y1BBaD6GGrrTXhQIobTkHH9Z8XRXIhl88MEyBd3m1eXRBDwlf9qFGVGdardvv9tt-b6ZsZ1I4_dto6gT5UC1RSxjEOORhsZdyrgDCK3FeA7pXswBkVd5iopZ7X2JndMGgeeKWtb4oEYMrEPaVNmNY5Nai1AP2K9CwrNhJ-Ux-1CogMOW5wU__UNUpGMQTn7Qf");'></div>
+<div class="flex flex-col">
+<h1 class="text-gray-900 dark:text-white text-base font-medium leading-normal">VinoSelecto</h1>
+<p class="text-gray-500 dark:text-[#c89398] text-sm font-normal leading-normal">Panel de Administrador</p>
+</div>
+</div>
+<nav class="flex flex-col gap-2 mt-4">
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg bg-primary/10 dark:bg-[#472427]" href="#">
+<span class="material-symbols-outlined fill text-primary dark:text-white">dashboard</span>
+<p class="text-primary dark:text-white text-sm font-medium leading-normal">Dashboard</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-gray-600 dark:text-white hover:bg-gray-100 dark:hover:bg-white/5 rounded-lg" href="#">
+<span class="material-symbols-outlined">shopping_cart</span>
+<p class="text-sm font-medium leading-normal">Órdenes</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-gray-600 dark:text-white hover:bg-gray-100 dark:hover:bg-white/5 rounded-lg" href="#">
+<span class="material-symbols-outlined">wine_bar</span>
+<p class="text-sm font-medium leading-normal">Productos</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-gray-600 dark:text-white hover:bg-gray-100 dark:hover:bg-white/5 rounded-lg" href="#">
+<span class="material-symbols-outlined">group</span>
+<p class="text-sm font-medium leading-normal">Clientes</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-gray-600 dark:text-white hover:bg-gray-100 dark:hover:bg-white/5 rounded-lg" href="#">
+<span class="material-symbols-outlined">settings</span>
+<p class="text-sm font-medium leading-normal">Configuración</p>
+</a>
+</nav>
+</div>
+<div class="mt-auto flex flex-col gap-4">
+<button class="flex min-w-[84px] w-full cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-primary text-white text-sm font-bold leading-normal tracking-[0.015em]">
+<span class="truncate">Agregar Producto</span>
+</button>
+<div class="flex flex-col gap-1">
+<a class="flex items-center gap-3 px-3 py-2 text-gray-600 dark:text-white hover:bg-gray-100 dark:hover:bg-white/5 rounded-lg" href="#">
+<span class="material-symbols-outlined">help</span>
+<p class="text-sm font-medium leading-normal">Ayuda</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-gray-600 dark:text-white hover:bg-gray-100 dark:hover:bg-white/5 rounded-lg" href="#">
+<span class="material-symbols-outlined">logout</span>
+<p class="text-sm font-medium leading-normal">Cerrar Sesión</p>
+</a>
+</div>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="flex-1 overflow-y-auto p-8">
+<div class="max-w-7xl mx-auto">
+<!-- PageHeading -->
+<div class="flex flex-wrap justify-between items-center gap-4 mb-6">
+<div class="flex flex-col gap-1">
+<p class="text-gray-900 dark:text-white text-4xl font-black leading-tight tracking-[-0.033em]">Dashboard de Analíticas</p>
+<p class="text-gray-500 dark:text-[#c89398] text-base font-normal leading-normal">Un resumen del rendimiento de tu negocio.</p>
+</div>
+<button class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-gray-200 dark:bg-[#472427] text-gray-800 dark:text-white text-sm font-bold leading-normal tracking-[0.015em]">
+<span class="truncate">Exportar Reporte</span>
+</button>
+</div>
+<!-- Chips / Date Range Picker -->
+<div class="flex gap-2 mb-6 overflow-x-auto pb-2">
+<button class="flex h-8 shrink-0 items-center justify-center gap-x-2 rounded-lg bg-primary/10 dark:bg-[#472427] pl-4 pr-2">
+<p class="text-primary dark:text-white text-sm font-medium leading-normal">Últimos 30 días</p>
+<span class="material-symbols-outlined text-primary dark:text-white text-base">expand_more</span>
+</button>
+<button class="flex h-8 shrink-0 items-center justify-center gap-x-2 rounded-lg bg-gray-100 dark:bg-[#2b181a] pl-4 pr-2 text-gray-600 dark:text-gray-300">
+<p class="text-sm font-medium leading-normal">Este mes</p>
+<span class="material-symbols-outlined text-base">expand_more</span>
+</button>
+<button class="flex h-8 shrink-0 items-center justify-center gap-x-2 rounded-lg bg-gray-100 dark:bg-[#2b181a] pl-4 pr-2 text-gray-600 dark:text-gray-300">
+<p class="text-sm font-medium leading-normal">Últimos 90 días</p>
+<span class="material-symbols-outlined text-base">expand_more</span>
+</button>
+<button class="flex h-8 shrink-0 items-center justify-center gap-x-2 rounded-lg bg-gray-100 dark:bg-[#2b181a] pl-4 pr-2 text-gray-600 dark:text-gray-300">
+<p class="text-sm font-medium leading-normal">Año actual</p>
+<span class="material-symbols-outlined text-base">expand_more</span>
+</button>
+</div>
+<!-- Stats Grid -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-6">
+<div class="flex flex-col gap-2 rounded-xl p-6 bg-white dark:bg-[#221113] border border-gray-200 dark:border-[#653438]">
+<p class="text-gray-700 dark:text-white text-base font-medium leading-normal">Ingresos Totales</p>
+<p class="text-gray-900 dark:text-white tracking-light text-2xl font-bold leading-tight">$45,890.50</p>
+<p class="text-green-500 text-base font-medium leading-normal">+12.5%</p>
+</div>
+<div class="flex flex-col gap-2 rounded-xl p-6 bg-white dark:bg-[#221113] border border-gray-200 dark:border-[#653438]">
+<p class="text-gray-700 dark:text-white text-base font-medium leading-normal">Pedidos del Mes</p>
+<p class="text-gray-900 dark:text-white tracking-light text-2xl font-bold leading-tight">312</p>
+<p class="text-green-500 text-base font-medium leading-normal">+5.2%</p>
+</div>
+<div class="flex flex-col gap-2 rounded-xl p-6 bg-white dark:bg-[#221113] border border-gray-200 dark:border-[#653438]">
+<p class="text-gray-700 dark:text-white text-base font-medium leading-normal">Ticket Promedio</p>
+<p class="text-gray-900 dark:text-white tracking-light text-2xl font-bold leading-tight">$147.08</p>
+<p class="text-orange-500 text-base font-medium leading-normal">-1.8%</p>
+</div>
+<div class="flex flex-col gap-2 rounded-xl p-6 bg-white dark:bg-[#221113] border border-gray-200 dark:border-[#653438]">
+<p class="text-gray-700 dark:text-white text-base font-medium leading-normal">Clientes Nuevos</p>
+<p class="text-gray-900 dark:text-white tracking-light text-2xl font-bold leading-tight">45</p>
+<p class="text-green-500 text-base font-medium leading-normal">+8.0%</p>
+</div>
+</div>
+<!-- Charts Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+<div class="flex flex-col gap-2 rounded-xl bg-white dark:bg-[#221113] border border-gray-200 dark:border-[#653438] p-6">
+<p class="text-gray-700 dark:text-white text-base font-medium leading-normal">Evolución de Ingresos Mensuales</p>
+<p class="text-gray-900 dark:text-white tracking-light text-[32px] font-bold leading-tight truncate">$12,450</p>
+<div class="flex gap-2">
+<p class="text-gray-500 dark:text-[#c89398] text-base font-normal leading-normal">Enero - Junio</p>
+<p class="text-green-500 text-base font-medium leading-normal">+7.8%</p>
+</div>
+<div class="flex flex-1 flex-col gap-8 py-4">
+<svg fill="none" height="148" preserveaspectratio="none" viewbox="-3 0 478 150" width="100%" xmlns="http://www.w3.org/2000/svg">
+<path d="M0 109C18.1538 109 18.1538 21 36.3077 21C54.4615 21 54.4615 41 72.6154 41C90.7692 41 90.7692 93 108.923 93C127.077 93 127.077 33 145.231 33C163.385 33 163.385 101 181.538 101C199.692 101 199.692 61 217.846 61C236 61 236 45 254.154 45C272.308 45 272.308 121 290.462 121C308.615 121 308.615 149 326.769 149C344.923 149 344.923 1 363.077 1C381.231 1 381.231 81 399.385 81C417.538 81 417.538 129 435.692 129C453.846 129 453.846 25 472 25V149H326.769H0V109Z" fill="url(#paint0_linear_1131_5935)"></path>
+<path class="stroke-primary dark:stroke-[#c89398]" d="M0 109C18.1538 109 18.1538 21 36.3077 21C54.4615 21 54.4615 41 72.6154 41C90.7692 41 90.7692 93 108.923 93C127.077 93 127.077 33 145.231 33C163.385 33 163.385 101 181.538 101C199.692 101 199.692 61 217.846 61C236 61 236 45 254.154 45C272.308 45 272.308 121 290.462 121C308.615 121 308.615 149 326.769 149C344.923 149 344.923 1 363.077 1C381.231 1 381.231 81 399.385 81C417.538 81 417.538 129 435.692 129C453.846 129 453.846 25 472 25" stroke="#dc1829" stroke-linecap="round" stroke-width="3"></path>
+<defs>
+<lineargradient gradientunits="userSpaceOnUse" id="paint0_linear_1131_5935" x1="236" x2="236" y1="1" y2="149">
+<stop class="stop-primary/30 dark:stop-[#472427]" stop-color="#dc1829" stop-opacity="0.3"></stop>
+<stop class="stop-primary/0 dark:stop-[#472427]" offset="1" stop-color="#dc1829" stop-opacity="0"></stop>
+</lineargradient>
+</defs>
+</svg>
+<div class="flex justify-around">
+<p class="text-gray-500 dark:text-[#c89398] text-[13px] font-bold leading-normal tracking-[0.015em]">Ene</p>
+<p class="text-gray-500 dark:text-[#c89398] text-[13px] font-bold leading-normal tracking-[0.015em]">Feb</p>
+<p class="text-gray-500 dark:text-[#c89398] text-[13px] font-bold leading-normal tracking-[0.015em]">Mar</p>
+<p class="text-gray-500 dark:text-[#c89398] text-[13px] font-bold leading-normal tracking-[0.015em]">Abr</p>
+<p class="text-gray-500 dark:text-[#c89398] text-[13px] font-bold leading-normal tracking-[0.015em]">May</p>
+<p class="text-gray-500 dark:text-[#c89398] text-[13px] font-bold leading-normal tracking-[0.015em]">Jun</p>
+</div>
+</div>
+</div>
+<div class="flex flex-col gap-2 rounded-xl bg-white dark:bg-[#221113] border border-gray-200 dark:border-[#653438] p-6">
+<p class="text-gray-700 dark:text-white text-base font-medium leading-normal">Vinos Más Vendidos (Top 5)</p>
+<p class="text-gray-900 dark:text-white tracking-light text-[32px] font-bold leading-tight truncate">150 Unidades</p>
+<div class="flex gap-2">
+<p class="text-gray-500 dark:text-[#c89398] text-base font-normal leading-normal">Últimos 30 días</p>
+<p class="text-green-500 text-base font-medium leading-normal">+4.1%</p>
+</div>
+<div class="grid min-h-[180px] grid-flow-col gap-6 grid-rows-[1fr_auto] items-end justify-items-center px-3 pt-6">
+<div class="bg-primary/20 dark:bg-[#472427] w-full rounded-t-sm" style="height: 70%;"></div>
+<p class="text-gray-500 dark:text-[#c89398] text-center text-[13px] font-bold leading-normal tracking-[0.015em]">Malbec Reserva</p>
+<div class="bg-primary/20 dark:bg-[#472427] w-full rounded-t-sm" style="height: 40%;"></div>
+<p class="text-gray-500 dark:text-[#c89398] text-center text-[13px] font-bold leading-normal tracking-[0.015em]">Cabernet S.</p>
+<div class="bg-primary/20 dark:bg-[#472427] w-full rounded-t-sm" style="height: 30%;"></div>
+<p class="text-gray-500 dark:text-[#c89398] text-center text-[13px] font-bold leading-normal tracking-[0.015em]">Chardonnay</p>
+<div class="bg-primary/20 dark:bg-[#472427] w-full rounded-t-sm" style="height: 70%;"></div>
+<p class="text-gray-500 dark:text-[#c89398] text-center text-[13px] font-bold leading-normal tracking-[0.015em]">Sauvignon B.</p>
+<div class="bg-primary/20 dark:bg-[#472427] w-full rounded-t-sm" style="height: 100%;"></div>
+<p class="text-gray-500 dark:text-[#c89398] text-center text-[13px] font-bold leading-normal tracking-[0.015em]">Pinot Noir</p>
+</div>
+</div>
+</div>
+<!-- Customers Table -->
+<div class="rounded-xl bg-white dark:bg-[#221113] border border-gray-200 dark:border-[#653438] overflow-hidden">
+<div class="p-6">
+<h3 class="text-gray-700 dark:text-white text-base font-medium leading-normal">Clientes Frecuentes</h3>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-sm text-left">
+<thead class="text-xs text-gray-500 dark:text-gray-400 uppercase bg-gray-50 dark:bg-[#2b181a]">
+<tr>
+<th class="px-6 py-3" scope="col">Cliente</th>
+<th class="px-6 py-3" scope="col">Pedidos Realizados</th>
+<th class="px-6 py-3" scope="col">Gasto Total</th>
+</tr>
+</thead>
+<tbody>
+<tr class="border-b border-gray-200 dark:border-[#653438] hover:bg-gray-50 dark:hover:bg-white/5">
+<th class="px-6 py-4 font-medium whitespace-nowrap text-gray-900 dark:text-white" scope="row">Ana Torres</th>
+<td class="px-6 py-4">12</td>
+<td class="px-6 py-4">$1,850.75</td>
+</tr>
+<tr class="border-b border-gray-200 dark:border-[#653438] hover:bg-gray-50 dark:hover:bg-white/5">
+<th class="px-6 py-4 font-medium whitespace-nowrap text-gray-900 dark:text-white" scope="row">Carlos Jiménez</th>
+<td class="px-6 py-4">9</td>
+<td class="px-6 py-4">$1,420.00</td>
+</tr>
+<tr class="border-b border-gray-200 dark:border-[#653438] hover:bg-gray-50 dark:hover:bg-white/5">
+<th class="px-6 py-4 font-medium whitespace-nowrap text-gray-900 dark:text-white" scope="row">Sofía Vargas</th>
+<td class="px-6 py-4">8</td>
+<td class="px-6 py-4">$1,115.50</td>
+</tr>
+<tr class="border-b border-gray-200 dark:border-[#653438] hover:bg-gray-50 dark:hover:bg-white/5">
+<th class="px-6 py-4 font-medium whitespace-nowrap text-gray-900 dark:text-white" scope="row">Luis Mendoza</th>
+<td class="px-6 py-4">7</td>
+<td class="px-6 py-4">$980.25</td>
+</tr>
+<tr>
+<th class="px-6 py-4 font-medium whitespace-nowrap text-gray-900 dark:text-white" scope="row">Elena Rojas</th>
+<td class="px-6 py-4">5</td>
+<td class="px-6 py-4">$750.00</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body>
+    </div>
+  </th:block>
+</html>

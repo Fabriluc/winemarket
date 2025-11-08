@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>VinoAnalytics - Reportes de Ventas y Stock</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#dc1829",
+              "background-light": "#f8f6f6",
+              "background-dark": "#211112",
+            },
+            fontFamily: {
+              "display": ["Work Sans"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings:
+            'FILL' 0,
+            'wght' 400,
+            'GRAD' 0,
+            'opsz' 24
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display">
+<div class="flex h-screen w-full">
+<!-- SideNavBar -->
+<aside class="flex h-full w-64 flex-col bg-white/5 dark:bg-black/10 p-4">
+<div class="flex flex-col gap-4">
+<div class="flex items-center gap-3">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10" data-alt="VinoAnalytics Logo" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCw1oDPcz9_M_snQihpBrwh2JL9WM4Do1xpz4F5zKfrtfv1g6wpGm5-IRofXePS5S6bjNg46Mx3n2bFFQ0BHqFkmXjbqjxv4w-mSPKOVBkWOaW2LhkF0ex4vKANctx6vm74apJQ8HX_yj0qEx4edfOSZH0hhtzu50y57PO68oXiFaQmllVkLUWlOAXcPrd1eUuTKMJiSfiOQbMfjpK_1_OZyrwvfakagO5vDyZBp-Tko0dWVF5IQX6RbPeG2ODcmXX4G-dEoCEXGImn");'></div>
+<div class="flex flex-col">
+<h1 class="text-zinc-900 dark:text-white text-base font-medium leading-normal">VinoAnalytics</h1>
+<p class="text-zinc-500 dark:text-zinc-400 text-sm font-normal leading-normal">Panel de Administración</p>
+</div>
+</div>
+<nav class="flex flex-col gap-2 mt-4">
+<a class="flex items-center gap-3 px-3 py-2 text-zinc-900 dark:text-white hover:bg-zinc-100 dark:hover:bg-white/10 rounded-lg" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<p class="text-sm font-medium leading-normal">Dashboard</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg bg-primary/10 dark:bg-primary/20 text-primary dark:text-red-300" href="#">
+<span class="material-symbols-outlined">lab_profile</span>
+<p class="text-sm font-medium leading-normal">Reportes</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-zinc-900 dark:text-white hover:bg-zinc-100 dark:hover:bg-white/10 rounded-lg" href="#">
+<span class="material-symbols-outlined">inventory_2</span>
+<p class="text-sm font-medium leading-normal">Productos</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-zinc-900 dark:text-white hover:bg-zinc-100 dark:hover:bg-white/10 rounded-lg" href="#">
+<span class="material-symbols-outlined">group</span>
+<p class="text-sm font-medium leading-normal">Clientes</p>
+</a>
+</nav>
+</div>
+<div class="mt-auto flex flex-col gap-1">
+<a class="flex items-center gap-3 px-3 py-2 text-zinc-900 dark:text-white hover:bg-zinc-100 dark:hover:bg-white/10 rounded-lg" href="#">
+<span class="material-symbols-outlined">settings</span>
+<p class="text-sm font-medium leading-normal">Configuración</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-zinc-900 dark:text-white hover:bg-zinc-100 dark:hover:bg-white/10 rounded-lg" href="#">
+<span class="material-symbols-outlined">help</span>
+<p class="text-sm font-medium leading-normal">Ayuda</p>
+</a>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="flex-1 overflow-y-auto">
+<div class="p-8">
+<!-- PageHeading -->
+<div class="flex flex-wrap items-center justify-between gap-4">
+<div class="flex min-w-72 flex-col gap-2">
+<p class="text-zinc-900 dark:text-white text-4xl font-black leading-tight tracking-[-0.033em]">Reportes de Ventas y Stock</p>
+<p class="text-zinc-500 dark:text-zinc-400 text-base font-normal leading-normal">Genera y visualiza métricas clave para tu negocio.</p>
+</div>
+<button class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-primary text-white text-sm font-bold leading-normal tracking-[0.015em] gap-2">
+<span class="material-symbols-outlined text-base">download</span>
+<span class="truncate">Exportar Resumen</span>
+</button>
+</div>
+<div class="flex flex-col lg:flex-row gap-8 mt-8">
+<!-- Filters Section -->
+<div class="w-full lg:w-1/3 xl:w-1/4 flex flex-col gap-6">
+<h2 class="text-xl font-bold text-zinc-900 dark:text-white">Generador de Reportes</h2>
+<!-- Accordions for filters -->
+<div class="flex flex-col gap-3">
+<details class="flex flex-col rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-800/20 px-4 py-1 group" open="">
+<summary class="flex cursor-pointer items-center justify-between gap-6 py-2">
+<p class="text-zinc-900 dark:text-white text-sm font-medium leading-normal">Filtros de Ventas</p>
+<span class="material-symbols-outlined text-zinc-500 dark:text-zinc-400 group-open:rotate-180 transition-transform">expand_more</span>
+</summary>
+<div class="pb-3 pt-2 flex flex-col gap-4">
+<!-- SearchBar -->
+<label class="flex flex-col w-full">
+<div class="flex w-full flex-1 items-stretch rounded-lg h-10">
+<div class="text-zinc-500 dark:text-zinc-400 flex border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 items-center justify-center pl-3 rounded-l-lg border-r-0">
+<span class="material-symbols-outlined text-xl">search</span>
+</div>
+<input class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-r-lg text-zinc-900 dark:text-white focus:outline-0 focus:ring-2 focus:ring-primary/50 border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 focus:border-primary/50 h-full placeholder:text-zinc-500 dark:placeholder:text-zinc-400 px-3 pl-2 text-sm font-normal" placeholder="Buscar producto o cliente" value=""/>
+</div>
+</label>
+<!-- Calendar Picker -->
+<p class="text-zinc-900 dark:text-white text-sm font-medium">Rango de Fechas</p>
+<div class="flex flex-col gap-0.5 border border-zinc-200 dark:border-zinc-700 rounded-lg p-2 bg-white dark:bg-zinc-900">
+<div class="flex items-center p-1 justify-between">
+<button class="text-zinc-500 dark:text-zinc-400 hover:text-primary"><span class="material-symbols-outlined">chevron_left</span></button>
+<p class="text-zinc-900 dark:text-white text-sm font-bold leading-tight">Octubre 2023</p>
+<button class="text-zinc-500 dark:text-zinc-400 hover:text-primary"><span class="material-symbols-outlined">chevron_right</span></button>
+</div>
+<div class="grid grid-cols-7 text-center text-xs text-zinc-500 dark:text-zinc-400 font-bold">
+<span>Do</span><span>Lu</span><span>Ma</span><span>Mi</span><span>Ju</span><span>Vi</span><span>Sa</span>
+</div>
+<div class="grid grid-cols-7 gap-px text-sm">
+<button class="h-8 w-full text-zinc-400 dark:text-zinc-500">24</button>
+<button class="h-8 w-full text-zinc-400 dark:text-zinc-500">25</button>
+<button class="h-8 w-full text-zinc-400 dark:text-zinc-500">26</button>
+<button class="h-8 w-full text-zinc-400 dark:text-zinc-500">27</button>
+<button class="h-8 w-full text-zinc-400 dark:text-zinc-500">28</button>
+<button class="h-8 w-full text-zinc-400 dark:text-zinc-500">29</button>
+<button class="h-8 w-full text-zinc-400 dark:text-zinc-500">30</button>
+<button class="h-8 w-full text-zinc-800 dark:text-zinc-200">1</button>
+<button class="h-8 w-full text-zinc-800 dark:text-zinc-200">2</button>
+<button class="h-8 w-full text-zinc-800 dark:text-zinc-200">3</button>
+<button class="h-8 w-full text-zinc-800 dark:text-zinc-200">4</button>
+<button class="h-8 w-full text-white bg-primary rounded-l-full">5</button>
+<button class="h-8 w-full text-white bg-primary/80">6</button>
+<button class="h-8 w-full text-white bg-primary/80">7</button>
+<button class="h-8 w-full text-white bg-primary/80">8</button>
+<button class="h-8 w-full text-white bg-primary/80">9</button>
+<button class="h-8 w-full text-white bg-primary/80">10</button>
+<button class="h-8 w-full text-white bg-primary/80 rounded-r-full">11</button>
+<button class="h-8 w-full text-zinc-800 dark:text-zinc-200">12</button>
+<button class="h-8 w-full text-zinc-800 dark:text-zinc-200">13</button>
+<button class="h-8 w-full text-zinc-800 dark:text-zinc-200">14</button>
+<button class="h-8 w-full text-zinc-800 dark:text-zinc-200">15</button>
+<button class="h-8 w-full text-zinc-800 dark:text-zinc-200">16</button>
+<button class="h-8 w-full text-zinc-800 dark:text-zinc-200">17</button>
+<button class="h-8 w-full text-zinc-800 dark:text-zinc-200">18</button>
+</div>
+</div>
+</div>
+</details>
+<details class="flex flex-col rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-800/20 px-4 py-1 group">
+<summary class="flex cursor-pointer items-center justify-between gap-6 py-2">
+<p class="text-zinc-900 dark:text-white text-sm font-medium leading-normal">Filtros de Inventario</p>
+<span class="material-symbols-outlined text-zinc-500 dark:text-zinc-400 group-open:rotate-180 transition-transform">expand_more</span>
+</summary>
+<div class="pb-3 pt-2">
+<p class="text-zinc-500 dark:text-zinc-400 text-sm">Seleccione un estado de stock para filtrar los productos.</p>
+</div>
+</details>
+</div>
+<button class="flex w-full cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-primary text-white text-sm font-bold leading-normal tracking-[0.015em]">
+<span class="truncate">Generar Reporte</span>
+</button>
+</div>
+<!-- Dashboard Area -->
+<div class="w-full lg:w-2/3 xl:w-3/4 flex flex-col gap-6">
+<!-- KPI Cards -->
+<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4">
+<div class="rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-800/20 p-4 flex flex-col gap-2">
+<p class="text-sm font-medium text-zinc-500 dark:text-zinc-400">Ventas Totales (Mes)</p>
+<p class="text-3xl font-bold text-zinc-900 dark:text-white">$12,450.00</p>
+<p class="text-xs text-green-600 dark:text-green-400">+5.2% vs mes anterior</p>
+</div>
+<div class="rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-800/20 p-4 flex flex-col gap-2">
+<p class="text-sm font-medium text-zinc-500 dark:text-zinc-400">Pedidos Realizados</p>
+<p class="text-3xl font-bold text-zinc-900 dark:text-white">320</p>
+<p class="text-xs text-green-600 dark:text-green-400">+12 pedidos vs mes anterior</p>
+</div>
+<div class="rounded-xl border border-orange-500/30 dark:border-orange-400/30 bg-orange-500/5 dark:bg-orange-400/10 p-4 flex flex-col gap-2">
+<p class="text-sm font-medium text-orange-600 dark:text-orange-300">Stock Bajo</p>
+<p class="text-3xl font-bold text-orange-700 dark:text-orange-200">12 Productos</p>
+<p class="text-xs text-orange-500 dark:text-orange-400">Revisar inventario urgente</p>
+</div>
+<div class="rounded-xl border border-red-500/30 dark:border-red-400/30 bg-red-500/5 dark:bg-red-400/10 p-4 flex flex-col gap-2">
+<p class="text-sm font-medium text-red-600 dark:text-red-300">Productos Agotados</p>
+<p class="text-3xl font-bold text-red-700 dark:text-red-200">4 Productos</p>
+<p class="text-xs text-red-500 dark:text-red-400">Pérdida de ventas potencial</p>
+</div>
+</div>
+<!-- Main Chart -->
+<div class="rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-800/20 p-6">
+<div class="flex justify-between items-start">
+<div>
+<h3 class="text-lg font-bold text-zinc-900 dark:text-white">Evolución de Ventas Mensuales</h3>
+<p class="text-sm text-zinc-500 dark:text-zinc-400">Últimos 6 meses</p>
+</div>
+<button class="flex items-center gap-1 text-sm text-primary dark:text-red-300 font-medium">
+<span>Exportar</span>
+<span class="material-symbols-outlined text-base">ios_share</span>
+</button>
+</div>
+<div class="mt-4 h-64 flex items-end justify-center">
+<img class="w-full h-full object-contain" data-alt="A modern, abstract bar chart showing sales trends with a dark red and grey color palette." src="https://lh3.googleusercontent.com/aida-public/AB6AXuACUdfvVhg03GBSP_OWaig3WLTgF0Mt2O4k7WrFVGyDZa65uSON-360_f5950ojCxir9KqVLLvRkqURPH9zRh0aOiR40gS-3nRq0fGVok7PZpbC7FKn5juqEDbvy93mdrSuL5HyGRFGqMPiGwl7K405moF_4Ec0GVxp3WU8Ah_NONvr9aWy5Kk7qkAYDHvP1kBIllNLBk2T4ACt8QK0k9GK_nageilJAFPcev5k_n2jn5oV7nNmAfsv0fU0oS774yFmkynobFkXWXiP"/>
+</div>
+</div>
+<!-- Data Table and Pie Chart -->
+<div class="grid grid-cols-1 xl:grid-cols-2 gap-6">
+<div class="rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-800/20 p-6">
+<h3 class="text-lg font-bold text-zinc-900 dark:text-white">Productos con Bajo Stock</h3>
+<div class="mt-4 flow-root">
+<div class="-mx-6 -my-2 overflow-x-auto">
+<div class="inline-block min-w-full py-2 align-middle sm:px-6">
+<table class="min-w-full divide-y divide-zinc-200 dark:divide-zinc-700">
+<thead>
+<tr>
+<th class="py-3.5 pl-6 pr-3 text-left text-sm font-semibold text-zinc-900 dark:text-white" scope="col">Producto</th>
+<th class="px-3 py-3.5 text-left text-sm font-semibold text-zinc-900 dark:text-white" scope="col">Unidades</th>
+<th class="px-3 py-3.5 text-left text-sm font-semibold text-zinc-900 dark:text-white" scope="col">Estado</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-zinc-200 dark:divide-zinc-700">
+<tr>
+<td class="whitespace-nowrap py-4 pl-6 pr-3 text-sm font-medium text-zinc-900 dark:text-white">Malbec Reserva 2020</td>
+<td class="whitespace-nowrap px-3 py-4 text-sm text-zinc-500 dark:text-zinc-400">8</td>
+<td class="whitespace-nowrap px-3 py-4 text-sm"><span class="inline-flex items-center rounded-md bg-orange-100 dark:bg-orange-900/50 px-2 py-1 text-xs font-medium text-orange-700 dark:text-orange-300">Bajo</span></td>
+</tr>
+<tr>
+<td class="whitespace-nowrap py-4 pl-6 pr-3 text-sm font-medium text-zinc-900 dark:text-white">Cabernet Sauvignon Gran...</td>
+<td class="whitespace-nowrap px-3 py-4 text-sm text-zinc-500 dark:text-zinc-400">5</td>
+<td class="whitespace-nowrap px-3 py-4 text-sm"><span class="inline-flex items-center rounded-md bg-orange-100 dark:bg-orange-900/50 px-2 py-1 text-xs font-medium text-orange-700 dark:text-orange-300">Bajo</span></td>
+</tr>
+<tr>
+<td class="whitespace-nowrap py-4 pl-6 pr-3 text-sm font-medium text-zinc-900 dark:text-white">Sauvignon Blanc 2022</td>
+<td class="whitespace-nowrap px-3 py-4 text-sm text-zinc-500 dark:text-zinc-400">15</td>
+<td class="whitespace-nowrap px-3 py-4 text-sm"><span class="inline-flex items-center rounded-md bg-yellow-100 dark:bg-yellow-900/50 px-2 py-1 text-xs font-medium text-yellow-800 dark:text-yellow-300">Medio</span></td>
+</tr>
+<tr>
+<td class="whitespace-nowrap py-4 pl-6 pr-3 text-sm font-medium text-zinc-900 dark:text-white">Chardonnay Clásico</td>
+<td class="whitespace-nowrap px-3 py-4 text-sm text-zinc-500 dark:text-zinc-400">2</td>
+<td class="whitespace-nowrap px-3 py-4 text-sm"><span class="inline-flex items-center rounded-md bg-red-100 dark:bg-red-900/50 px-2 py-1 text-xs font-medium text-red-700 dark:text-red-300">Crítico</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+<div class="rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-800/20 p-6">
+<h3 class="text-lg font-bold text-zinc-900 dark:text-white">Top 5 Clientes por Compra</h3>
+<div class="mt-4 h-64 flex items-center justify-center">
+<img class="w-full h-full object-contain" data-alt="A modern, abstract pie chart showing customer distribution with a dark red and grey color palette." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCFCw0meVxPM9VpeNn72P8U2uAjRQYKTWuDBCJyg3-QeAYcVp3jG8FJRRCfW7xRB9HldnuLBbfQsIU0K042TqDVb29sECZYD3DtTq1UNJXMedRxHkwCBmT22KWDvTM9UGyLrbea3Abs6kHxzuPnjdyGW1hFVbweJnxrVgf5dYPgIR46Uwg5KiW8SWKD1kWhuLInrMSifffVLtDRQUL21Vk0p1U6bykJXmo8d-aur0A03ax86t0S8GOUvIW9h2kz_PkwqplGua3EohrL"/>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

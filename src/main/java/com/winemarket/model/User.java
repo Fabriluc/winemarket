@@ -1,36 +1,31 @@
 package com.winemarket.model;
 
-import jakarta.persistence.*;
+import org.springframework.data.annotation.Id;
+import org.springframework.data.mongodb.core.mapping.Document;
 
-@Entity
-@Table(name = "users")
+@Document(collection = "users")
 public class User {
-    @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+
+    @Id
+    private String id;
 
     private String nombre;
-
-    @Column(unique = true)
     private String email;
-
     private String password;
+    private String rol; // e.g. "USER", "ADMIN"
 
-    @Enumerated(EnumType.STRING)
-    private Role rol;
+    public User() { }
 
-    public User() {}
-
-    public User(Long id, String nombre, String email, String password, Role rol) {
-        this.id = id;
+    public User(String nombre, String email, String password, String rol) {
         this.nombre = nombre;
         this.email = email;
         this.password = password;
         this.rol = rol;
     }
 
-    // getters & setters
-    public Long getId() { return id; }
-    public void setId(Long id) { this.id = id; }
+    // getters y setters
+    public String getId() { return id; }
+    public void setId(String id) { this.id = id; }
 
     public String getNombre() { return nombre; }
     public void setNombre(String nombre) { this.nombre = nombre; }
@@ -41,27 +36,6 @@ public class User {
     public String getPassword() { return password; }
     public void setPassword(String password) { this.password = password; }
 
-    public Role getRol() { return rol; }
-    public void setRol(Role rol) { this.rol = rol; }
-
-    // simple builder to replace Lombok.builder()
-    public static Builder builder() { return new Builder(); }
-
-    public static class Builder {
-        private Long id;
-        private String nombre;
-        private String email;
-        private String password;
-        private Role rol;
-
-        public Builder id(Long id) { this.id = id; return this; }
-        public Builder nombre(String nombre) { this.nombre = nombre; return this; }
-        public Builder email(String email) { this.email = email; return this; }
-        public Builder password(String password) { this.password = password; return this; }
-        public Builder rol(Role rol) { this.rol = rol; return this; }
-
-        public User build() {
-            return new User(id, nombre, email, password, rol);
-        }
-    }
+    public String getRol() { return rol; }
+    public void setRol(String rol) { this.rol = rol; }
 }

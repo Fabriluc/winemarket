@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+  <th:block th:replace="layout :: layout (~{::title}, ~{::content})">
+    <title th:fragment="title">VinoSelect - Resultados de Búsqueda&lt;/title&gt;</title>
+
+    <div th:fragment="content">
+
+<div class="relative flex min-h-screen w-full flex-col">
+<!-- TopNavBar -->
+<header class="sticky top-0 z-50 flex w-full items-center justify-center border-b border-border-light dark:border-border-dark bg-card-light/80 dark:bg-card-dark/80 backdrop-blur-sm font-display">
+<div class="flex w-full max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8 py-3">
+<div class="flex items-center gap-8">
+<div class="flex items-center gap-2 text-text-light dark:text-text-dark">
+<span class="material-symbols-outlined text-primary text-3xl">wine_bar</span>
+<h2 class="text-xl font-bold">VinoSelect</h2>
+</div>
+</div>
+<div class="hidden md:flex flex-1 justify-center px-8">
+<label class="flex w-full max-w-md">
+<div class="flex w-full flex-1 items-stretch rounded-lg h-10 bg-background-light dark:bg-background-dark border border-border-light dark:border-border-dark focus-within:ring-2 focus-within:ring-primary">
+<div class="text-text-light/70 dark:text-text-dark/70 flex items-center justify-center pl-3">
+<span class="material-symbols-outlined">search</span>
+</div>
+<input class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-r-lg text-text-light dark:text-text-dark focus:outline-0 focus:ring-0 border-none bg-transparent h-full placeholder:text-text-light/70 dark:placeholder:text-text-dark/70 px-2 text-sm" placeholder="Buscar por vino, bodega, cepa..." value="Malbec"/>
+</div>
+</label>
+</div>
+<div class="flex flex-1 items-center justify-end gap-2 sm:gap-4">
+<nav class="hidden lg:flex items-center gap-6">
+<a class="text-sm font-medium hover:text-primary" href="#">Vinos</a>
+<a class="text-sm font-medium hover:text-primary" href="#">Bodegas</a>
+<a class="text-sm font-medium hover:text-primary" href="#">Ofertas</a>
+<a class="text-sm font-medium hover:text-primary" href="#">Nosotros</a>
+</nav>
+<div class="hidden sm:flex gap-2">
+<button class="flex min-w-[84px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-primary/20 text-primary dark:bg-primary/30 dark:text-text-dark text-sm font-bold hover:bg-primary/30 dark:hover:bg-primary/40">
+<span class="truncate">Iniciar Sesión</span>
+</button>
+</div>
+<button class="flex max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 bg-primary text-white gap-2 text-sm font-bold min-w-0 px-2.5 hover:bg-primary/90">
+<span class="material-symbols-outlined">shopping_cart</span>
+</button>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex-grow w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+<div class="grid grid-cols-1 lg:grid-cols-4 gap-8">
+<!-- SideNavBar (Filters) -->
+<aside class="lg:col-span-1 lg:sticky lg:top-24 h-fit">
+<div class="flex flex-col gap-6 rounded-xl bg-card-light dark:bg-card-dark p-6 border border-border-light dark:border-border-dark">
+<div class="flex items-center justify-between">
+<h2 class="text-lg font-semibold">Filtrar por</h2>
+<button class="text-sm font-medium text-primary hover:underline">Limpiar</button>
+</div>
+<!-- Checklists for Type -->
+<div class="flex flex-col gap-2 border-t border-border-light dark:border-border-dark pt-4">
+<p class="text-base font-medium">Tipo de vino</p>
+<div class="flex flex-col">
+<label class="flex gap-x-3 py-2 items-center cursor-pointer">
+<input checked="" class="h-5 w-5 rounded border-gray-400 dark:border-gray-500 border-2 bg-transparent text-primary checked:bg-primary checked:border-primary focus:ring-primary/50 focus:ring-offset-0 focus:ring-2" type="checkbox"/>
+<p class="text-sm">Tinto (12)</p>
+</label>
+<label class="flex gap-x-3 py-2 items-center cursor-pointer">
+<input class="h-5 w-5 rounded border-gray-400 dark:border-gray-500 border-2 bg-transparent text-primary checked:bg-primary checked:border-primary focus:ring-primary/50 focus:ring-offset-0 focus:ring-2" type="checkbox"/>
+<p class="text-sm">Blanco (8)</p>
+</label>
+<label class="flex gap-x-3 py-2 items-center cursor-pointer">
+<input class="h-5 w-5 rounded border-gray-400 dark:border-gray-500 border-2 bg-transparent text-primary checked:bg-primary checked:border-primary focus:ring-primary/50 focus:ring-offset-0 focus:ring-2" type="checkbox"/>
+<p class="text-sm">Rosado (5)</p>
+</label>
+</div>
+</div>
+<!-- Accordions -->
+<div class="flex flex-col">
+<details class="flex flex-col border-t border-border-light dark:border-border-dark group" open="">
+<summary class="flex cursor-pointer list-none items-center justify-between gap-6 py-4">
+<p class="text-base font-medium">Cepa</p>
+<span class="material-symbols-outlined transition-transform duration-300 group-open:rotate-180">expand_more</span>
+</summary>
+<div class="flex flex-col -mt-2 pb-2">
+<label class="flex gap-x-3 py-1.5 items-center cursor-pointer">
+<input checked="" class="h-5 w-5 rounded border-gray-400 dark:border-gray-500 border-2 bg-transparent text-primary checked:bg-primary checked:border-primary focus:ring-primary/50 focus:ring-offset-0 focus:ring-2" type="checkbox"/>
+<p class="text-sm">Malbec</p>
+</label>
+<label class="flex gap-x-3 py-1.5 items-center cursor-pointer">
+<input class="h-5 w-5 rounded border-gray-400 dark:border-gray-500 border-2 bg-transparent text-primary checked:bg-primary checked:border-primary focus:ring-primary/50 focus:ring-offset-0 focus:ring-2" type="checkbox"/>
+<p class="text-sm">Cabernet Sauvignon</p>
+</label>
+<label class="flex gap-x-3 py-1.5 items-center cursor-pointer">
+<input class="h-5 w-5 rounded border-gray-400 dark:border-gray-500 border-2 bg-transparent text-primary checked:bg-primary checked:border-primary focus:ring-primary/50 focus:ring-offset-0 focus:ring-2" type="checkbox"/>
+<p class="text-sm">Merlot</p>
+</label>
+</div>
+</details>
+<details class="flex flex-col border-t border-border-light dark:border-border-dark group">
+<summary class="flex cursor-pointer list-none items-center justify-between gap-6 py-4">
+<p class="text-base font-medium">Bodega</p>
+<span class="material-symbols-outlined transition-transform duration-300 group-open:rotate-180">expand_more</span>
+</summary>
+</details>
+<details class="flex flex-col border-t border-border-light dark:border-border-dark group">
+<summary class="flex cursor-pointer list-none items-center justify-between gap-6 py-4">
+<p class="text-base font-medium">Región</p>
+<span class="material-symbols-outlined transition-transform duration-300 group-open:rotate-180">expand_more</span>
+</summary>
+</details>
+</div>
+<!-- Slider -->
+<div class="border-t border-border-light dark:border-border-dark pt-4">
+<div class="relative flex w-full flex-col items-start justify-between gap-3">
+<p class="text-base font-medium w-full">Rango de Precios</p>
+<div class="flex h-[38px] w-full pt-1.5">
+<div class="flex h-1.5 w-full items-center rounded-full bg-gray-300 dark:bg-gray-600">
+<div class="relative w-full h-full" style="margin-left: 20%; margin-right: 40%;">
+<div class="absolute right-full top-1/2 -translate-y-1/2">
+<div class="absolute -right-2.5 -top-3.5 flex flex-col items-center gap-1.5">
+<div class="size-5 rounded-full bg-primary ring-2 ring-card-light dark:ring-card-dark cursor-pointer"></div>
+<p class="text-xs font-medium text-text-light/80 dark:text-text-dark/80">$1500</p>
+</div>
+</div>
+<div class="h-full rounded-full bg-primary"></div>
+<div class="absolute left-full top-1/2 -translate-y-1/2">
+<div class="absolute -left-2.5 -top-3.5 flex flex-col items-center gap-1.5">
+<div class="size-5 rounded-full bg-primary ring-2 ring-card-light dark:ring-card-dark cursor-pointer"></div>
+<p class="text-xs font-medium text-text-light/80 dark:text-text-dark/80">$6000</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</aside>
+<!-- Results Area -->
+<section class="lg:col-span-3">
+<div class="flex flex-col gap-6">
+<!-- Results Header -->
+<div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+<h1 class="text-xl font-semibold">Resultados para 'Malbec': <span class="font-normal text-text-light/80 dark:text-text-dark/80">25 vinos encontrados</span></h1>
+<div class="flex items-center gap-2">
+<label class="text-sm font-medium whitespace-nowrap" for="sort">Ordenar por:</label>
+<select class="form-select w-full sm:w-auto rounded-lg border-border-light dark:border-border-dark bg-card-light dark:bg-card-dark text-sm focus:border-primary focus:ring-primary/50" id="sort">
+<option>Más Relevantes</option>
+<option>Precio: Menor a Mayor</option>
+<option>Precio: Mayor a Menor</option>
+<option>Mejor Calificados</option>
+</select>
+</div>
+</div>
+<!-- Product Grid -->
+<div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6">
+<!-- Product Card 1 -->
+<div class="flex flex-col rounded-xl bg-card-light dark:bg-card-dark border border-border-light dark:border-border-dark overflow-hidden group transition-all duration-300 hover:shadow-lg hover:-translate-y-1">
+<div class="relative aspect-[3/4] bg-gray-100 dark:bg-gray-800 p-4">
+<img alt="Botella de vino tinto elegante" class="h-full w-full object-contain mix-blend-multiply" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDuLMQBPxOM9CVO7ABa_zkaqe2IbmsO2Ob9Wfi8rx-8dmX3fAk446t6Qrd2gUkWm2KOd7p1TKqzuCf0xdyMzAyDMdZZr8ZrKLCns5jz86X3MNwlIBYTJuA7HR7YrVXaZyfs-8fm8ouVugwCietAGXb6lsscqzpUHrORU_qBr6KCSW7Bn-ivi-OuTRmga02zrjMMEe-OWlpxat6Wlx0D97PWpAYGRD3N6C9q4JuB7FJUcoHwqvPdT47SIN0beIfwA6itARN784o4tBNJ"/>
+</div>
+<div class="flex flex-col p-4 gap-3 flex-grow">
+<p class="text-xs text-text-light/60 dark:text-text-dark/60">Tinto • Malbec</p>
+<h3 class="font-semibold text-base leading-tight">Catena Zapata Malbec Argentino</h3>
+<div class="flex items-center gap-2">
+<div class="flex items-center text-accent">
+<span class="material-symbols-outlined text-lg">star</span>
+<span class="material-symbols-outlined text-lg">star</span>
+<span class="material-symbols-outlined text-lg">star</span>
+<span class="material-symbols-outlined text-lg">star</span>
+<span class="material-symbols-outlined text-lg">star_half</span>
+</div>
+<span class="text-xs text-text-light/60 dark:text-text-dark/60">(4.8)</span>
+</div>
+<div class="flex-grow"></div>
+<div class="flex items-end justify-between mt-2">
+<p class="text-xl font-bold text-primary">$3,500</p>
+<button class="flex items-center justify-center rounded-full h-10 w-10 bg-primary text-white hover:bg-primary/90 transition-colors">
+<span class="material-symbols-outlined text-xl">add_shopping_cart</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Product Card 2 -->
+<div class="flex flex-col rounded-xl bg-card-light dark:bg-card-dark border border-border-light dark:border-border-dark overflow-hidden group transition-all duration-300 hover:shadow-lg hover:-translate-y-1">
+<div class="relative aspect-[3/4] bg-gray-100 dark:bg-gray-800 p-4">
+<img alt="Botella de vino oscuro con etiqueta simple" class="h-full w-full object-contain mix-blend-multiply" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBbVKE7A8za2JjU4XwDEcPw0B85zvUMzPgxBzS40d0VkwMFLhU4lvwk5CVY1ypn6HQi8k3lY35akkvJs05ZZaalKDllnPsgyrRZ5kLiJ0Y9JiaHsCPdQpDf63NyGROXHE_dlBsNVYZEgH-2i3jpYy492AfFkMdEEui7oyBnMv282eo8FT38st9iAQ88LDQP3gcRTKp2D_7B9AozcFd_9MX1cRdwbiJfDFSNzfUytR2Foy2CxB_JknF1wvdCSKtk4p9LKaCViRgpcDG7"/>
+</div>
+<div class="flex flex-col p-4 gap-3 flex-grow">
+<p class="text-xs text-text-light/60 dark:text-text-dark/60">Tinto • Malbec</p>
+<h3 class="font-semibold text-base leading-tight">Trapiche Gran Medalla</h3>
+<div class="flex items-center gap-2">
+<div class="flex items-center text-accent">
+<span class="material-symbols-outlined text-lg">star</span>
+<span class="material-symbols-outlined text-lg">star</span>
+<span class="material-symbols-outlined text-lg">star</span>
+<span class="material-symbols-outlined text-lg">star</span>
+<span class="material-symbols-outlined text-lg text-gray-400">star</span>
+</div>
+<span class="text-xs text-text-light/60 dark:text-text-dark/60">(4.2)</span>
+</div>
+<div class="flex-grow"></div>
+<div class="flex items-end justify-between mt-2">
+<p class="text-xl font-bold text-primary">$2,800</p>
+<button class="flex items-center justify-center rounded-full h-10 w-10 bg-primary text-white hover:bg-primary/90 transition-colors">
+<span class="material-symbols-outlined text-xl">add_shopping_cart</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Product Card 3 -->
+<div class="flex flex-col rounded-xl bg-card-light dark:bg-card-dark border border-border-light dark:border-border-dark overflow-hidden group transition-all duration-300 hover:shadow-lg hover:-translate-y-1">
+<div class="relative aspect-[3/4] bg-gray-100 dark:bg-gray-800 p-4">
+<img alt="Botella de vino tinto con etiqueta dorada" class="h-full w-full object-contain mix-blend-multiply" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBYRod1GZF1AnUYyAiKgvfhmXCY7OIAJhmAUG_7eIAuSQ6w35RacqZUk5vWJH3B1nQ4b7_7MPgSTKbvBjPmOiPGlN8bJ3lqB5Qz7y4det5Lc_wC7F0LfM3GxN6qQU5lDLJS_bI7pxzcZOJZupyzkB7yIM7yuV9QfLnuDSvxjHpuuVxMvF7ABkdUUnicyBvBxkhxnnxGg6xxX_2-6HAfsOdD-zHDS9GjlfLgMYt8tSaQr9aGwZyHWAk5I8VE51TaLn69srqdh0SN0U85"/>
+</div>
+<div class="flex flex-col p-4 gap-3 flex-grow">
+<p class="text-xs text-text-light/60 dark:text-text-dark/60">Tinto • Malbec</p>
+<h3 class="font-semibold text-base leading-tight">El Enemigo Malbec</h3>
+<div class="flex items-center gap-2">
+<div class="flex items-center text-accent">
+<span class="material-symbols-outlined text-lg">star</span>
+<span class="material-symbols-outlined text-lg">star</span>
+<span class="material-symbols-outlined text-lg">star</span>
+<span class="material-symbols-outlined text-lg">star</span>
+<span class="material-symbols-outlined text-lg">star</span>
+</div>
+<span class="text-xs text-text-light/60 dark:text-text-dark/60">(4.9)</span>
+</div>
+<div class="flex-grow"></div>
+<div class="flex items-end justify-between mt-2">
+<p class="text-xl font-bold text-primary">$4,100</p>
+<button class="flex items-center justify-center rounded-full h-10 w-10 bg-primary text-white hover:bg-primary/90 transition-colors">
+<span class="material-symbols-outlined text-xl">add_shopping_cart</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Product Card 4 -->
+<div class="flex flex-col rounded-xl bg-card-light dark:bg-card-dark border border-border-light dark:border-border-dark overflow-hidden group transition-all duration-300 hover:shadow-lg hover:-translate-y-1">
+<div class="relative aspect-[3/4] bg-gray-100 dark:bg-gray-800 p-4">
+<img alt="Botella de vino tinto sobre fondo degradado" class="h-full w-full object-contain mix-blend-multiply" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBpvQBdlL3fLzzxy7pesV1JiIPVXZFTSpez8xrSpdcO2QvPrNUARYWWfYgfD0MO-2MifdCNw15JRBUc-m5CtzdgqCjwCM4pNUUvJ2k_dYS3nC2RG3aSQuH_VLYZTyRncXl5oNAQp727L75EiEJKoDXd0vfCBjTiOiIaeaTo641djFOOeq-YzrUc5C5hkW1i-Y_btB6mcwgbKAwOF4WmBW_ZPqOsR_F6LO6hDVeteKBsD_EIZT_lNPwCpu7DmIu4DtjNPpGfzHjyiZ6y"/>
+</div>
+<div class="flex flex-col p-4 gap-3 flex-grow">
+<p class="text-xs text-text-light/60 dark:text-text-dark/60">Tinto • Malbec</p>
+<h3 class="font-semibold text-base leading-tight">Luigi Bosca Malbec</h3>
+<div class="flex items-center gap-2">
+<div class="flex items-center text-accent">
+<span class="material-symbols-outlined text-lg">star</span>
+<span class="material-symbols-outlined text-lg">star</span>
+<span class="material-symbols-outlined text-lg">star</span>
+<span class="material-symbols-outlined text-lg">star</span>
+<span class="material-symbols-outlined text-lg">star_half</span>
+</div>
+<span class="text-xs text-text-light/60 dark:text-text-dark/60">(4.7)</span>
+</div>
+<div class="flex-grow"></div>
+<div class="flex items-end justify-between mt-2">
+<p class="text-xl font-bold text-primary">$2,950</p>
+<button class="flex items-center justify-center rounded-full h-10 w-10 bg-primary text-white hover:bg-primary/90 transition-colors">
+<span class="material-symbols-outlined text-xl">add_shopping_cart</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Product Card 5 -->
+<div class="flex flex-col rounded-xl bg-card-light dark:bg-card-dark border border-border-light dark:border-border-dark overflow-hidden group transition-all duration-300 hover:shadow-lg hover:-translate-y-1">
+<div class="relative aspect-[3/4] bg-gray-100 dark:bg-gray-800 p-4">
+<img alt="Botella de vino sin etiqueta" class="h-full w-full object-contain mix-blend-multiply" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAAR1WakKJRivRdNQ4MOKvp20NGTjQ8gGebhXRVZdOTOezhw8ai3GJ6U6LthryGORbJ5uvdck82sXO3G9kC004-sD1Uw4smlrK_DnG3mYTkorULCcRbpNiqsrcDYcqj1KvV8iYdHFS59mHkIKb_odC2Kyv-ngyCcPKnu8dmMGw19Q2rLO2UGv12ndTN2acHFCNeyAUdgwXBacDIXy-txqc_zGmYgZTbgWU67i_MZVJf8JdokDVmaPZxUP-o-hxkcbX76XZRUnvoage_"/>
+</div>
+<div class="flex flex-col p-4 gap-3 flex-grow">
+<p class="text-xs text-text-light/60 dark:text-text-dark/60">Tinto • Malbec</p>
+<h3 class="font-semibold text-base leading-tight">Rutini Malbec</h3>
+<div class="flex items-center gap-2">
+<div class="flex items-center text-accent">
+<span class="material-symbols-outlined text-lg">star</span>
+<span class="material-symbols-outlined text-lg">star</span>
+<span class="material-symbols-outlined text-lg">star</span>
+<span class="material-symbols-outlined text-lg">star</span>
+<span class="material-symbols-outlined text-lg">star_half</span>
+</div>
+<span class="text-xs text-text-light/60 dark:text-text-dark/60">(4.8)</span>
+</div>
+<div class="flex-grow"></div>
+<div class="flex items-end justify-between mt-2">
+<p class="text-xl font-bold text-primary">$3,900</p>
+<button class="flex items-center justify-center rounded-full h-10 w-10 bg-primary text-white hover:bg-primary/90 transition-colors">
+<span class="material-symbols-outlined text-xl">add_shopping_cart</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Product Card 6 -->
+<div class="flex flex-col rounded-xl bg-card-light dark:bg-card-dark border border-border-light dark:border-border-dark overflow-hidden group transition-all duration-300 hover:shadow-lg hover:-translate-y-1">
+<div class="relative aspect-[3/4] bg-gray-100 dark:bg-gray-800 p-4">
+<img alt="Botella de vino tinto con fondo de madera" class="h-full w-full object-contain mix-blend-multiply" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAWMS816HOGF0e_irxDPa1BMtY_2Y57bInnpDVlpNzQB38fVsKmUXEuimWtrOuEm75NQw9gy86OOrFu8My_MnsHaAOeEG8AQBagmJmCHwBzWzE5ra4foXGg0-ZHBLKDtp6YiwweobQBNVfGL7xWKq3tvbOu4VRDZgR0hrpSAY_ifD6QbFA3tKExmdRL3nampfT3Xm8knACnTHRHbGS-FRTmyyxntp0NILYgux43zirYlYnqemptBDH5Jrp9cGaCoru0mR2MqJUH67jj"/>
+</div>
+<div class="flex flex-col p-4 gap-3 flex-grow">
+<p class="text-xs text-text-light/60 dark:text-text-dark/60">Tinto • Malbec</p>
+<h3 class="font-semibold text-base leading-tight">Zuccardi Q Malbec</h3>
+<div class="flex items-center gap-2">
+<div class="flex items-center text-accent">
+<span class="material-symbols-outlined text-lg">star</span>
+<span class="material-symbols-outlined text-lg">star</span>
+<span class="material-symbols-outlined text-lg">star</span>
+<span class="material-symbols-outlined text-lg">star</span>
+<span class="material-symbols-outlined text-lg">star</span>
+</div>
+<span class="text-xs text-text-light/60 dark:text-text-dark/60">(5.0)</span>
+</div>
+<div class="flex-grow"></div>
+<div class="flex items-end justify-between mt-2">
+<p class="text-xl font-bold text-primary">$4,500</p>
+<button class="flex items-center justify-center rounded-full h-10 w-10 bg-primary text-white hover:bg-primary/90 transition-colors">
+<span class="material-symbols-outlined text-xl">add_shopping_cart</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Pagination -->
+<nav aria-label="Pagination" class="flex items-center justify-center pt-8">
+<ul class="inline-flex items-center -space-x-px text-sm">
+<li>
+<a class="flex items-center justify-center px-3 h-8 ms-0 leading-tight text-text-light/70 dark:text-text-dark/70 bg-card-light dark:bg-card-dark border border-border-light dark:border-border-dark rounded-s-lg hover:bg-background-light dark:hover:bg-background-dark" href="#">
+<span class="material-symbols-outlined text-xl">chevron_left</span>
+</a>
+</li>
+<li>
+<a aria-current="page" class="flex items-center justify-center px-3 h-8 font-medium text-white bg-primary border border-primary" href="#">1</a>
+</li>
+<li>
+<a class="flex items-center justify-center px-3 h-8 leading-tight text-text-light/70 dark:text-text-dark/70 bg-card-light dark:bg-card-dark border border-border-light dark:border-border-dark hover:bg-background-light dark:hover:bg-background-dark" href="#">2</a>
+</li>
+<li>
+<a class="flex items-center justify-center px-3 h-8 leading-tight text-text-light/70 dark:text-text-dark/70 bg-card-light dark:bg-card-dark border border-border-light dark:border-border-dark hover:bg-background-light dark:hover:bg-background-dark" href="#">3</a>
+</li>
+<li>
+<span class="flex items-center justify-center px-3 h-8 leading-tight text-text-light/70 dark:text-text-dark/70 bg-card-light dark:bg-card-dark border border-border-light dark:border-border-dark">...</span>
+</li>
+<li>
+<a class="flex items-center justify-center px-3 h-8 leading-tight text-text-light/70 dark:text-text-dark/70 bg-card-light dark:bg-card-dark border border-border-light dark:border-border-dark hover:bg-background-light dark:hover:bg-background-dark" href="#">10</a>
+</li>
+<li>
+<a class="flex items-center justify-center px-3 h-8 leading-tight text-text-light/70 dark:text-text-dark/70 bg-card-light dark:bg-card-dark border border-border-light dark:border-border-dark rounded-e-lg hover:bg-background-light dark:hover:bg-background-dark" href="#">
+<span class="material-symbols-outlined text-xl">chevron_right</span>
+</a>
+</li>
+</ul>
+</nav>
+</div>
+</section>
+</div>
+</main>
+</div>
+</body>
+    </div>
+  </th:block>
+</html>
