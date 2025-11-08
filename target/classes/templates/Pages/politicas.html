@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+  <th:block th:replace="layout :: layout (~{::title}, ~{::content})">
+    <title th:fragment="title">VinoEmporio - Centro de Ayuda y Políticas&lt;/title&gt;</title>
+
+    <div th:fragment="content">
+
+<div class="relative flex h-auto min-h-screen w-full flex-col overflow-x-hidden">
+<div class="layout-container flex h-full grow flex-col">
+<!-- TopNavBar Component -->
+<header class="flex items-center justify-center whitespace-nowrap border-b border-black/10 dark:border-white/10 px-4 md:px-10 py-3 bg-white/80 dark:bg-background-dark/80 backdrop-blur-sm sticky top-0 z-50">
+<div class="flex items-center justify-between w-full max-w-7xl">
+<div class="flex items-center gap-8">
+<div class="flex items-center gap-3 text-text-light-primary dark:text-text-dark-primary">
+<div class="size-6 text-primary">
+<svg fill="currentColor" viewbox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#clip0_6_535)">
+<path clip-rule="evenodd" d="M47.2426 24L24 47.2426L0.757355 24L24 0.757355L47.2426 24ZM12.2426 21H35.7574L24 9.24264L12.2426 21Z" fill-rule="evenodd"></path>
+</g>
+<defs>
+<clippath id="clip0_6_535">
+<rect fill="white" height="48" width="48"></rect>
+</clippath>
+</defs>
+</svg>
+</div>
+<h2 class="text-lg font-bold leading-tight tracking-[-0.015em]">VinoEmporio</h2>
+</div>
+<nav class="hidden md:flex items-center gap-9">
+<a class="text-sm font-medium leading-normal hover:text-primary transition-colors" href="#">Vinos</a>
+<a class="text-sm font-medium leading-normal hover:text-primary transition-colors" href="#">Regiones</a>
+<a class="text-sm font-medium leading-normal hover:text-primary transition-colors" href="#">Bodegas</a>
+<a class="text-sm font-medium leading-normal hover:text-primary transition-colors" href="#">Ofertas</a>
+</nav>
+</div>
+<div class="flex flex-1 justify-end gap-2 md:gap-4">
+<label class="hidden md:flex flex-col min-w-40 !h-10 max-w-64">
+<div class="flex w-full flex-1 items-stretch rounded-lg h-full bg-slate-100 dark:bg-surface-dark">
+<div class="text-text-light-secondary dark:text-text-dark-secondary flex items-center justify-center pl-3">
+<span class="material-symbols-outlined">search</span>
+</div>
+<input class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden text-text-light-primary dark:text-text-dark-primary focus:outline-0 focus:ring-0 border-none bg-transparent h-full placeholder:text-text-light-secondary dark:placeholder:text-text-dark-secondary pl-2 text-base font-normal leading-normal" placeholder="Buscar" value=""/>
+</div>
+</label>
+<div class="flex gap-2">
+<button class="flex max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 bg-slate-100 dark:bg-surface-dark gap-2 text-sm font-bold leading-normal tracking-[0.015em] min-w-0 px-2.5">
+<span class="material-symbols-outlined">shopping_cart</span>
+</button>
+<button class="flex max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 bg-slate-100 dark:bg-surface-dark gap-2 text-sm font-bold leading-normal tracking-[0.015em] min-w-0 px-2.5">
+<span class="material-symbols-outlined">favorite</span>
+</button>
+</div>
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10" data-alt="User profile picture" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBUzUyG2JHpOlXkLuDJCujyFcGpyfD3KeNqi_oBS_qSB_T8iVonMQOPvuDp0mwdRrmG1Bzt6E4fYEUTV2ljYuhmCuJEsBk2SDDn5_wxCwsQLCZp73FqAnEodJUjI5-IhzRxj6TdJYCPOxORyH8PIhiZ4kXeY9vk5HTMQXwZWZwp3Y8LJpny1Y8SGdIqG5m2JzeKew6qc_MZ7uySxgOWqPA8Bd47BGUNYGECgCxZEcIzY1p1Pqw0e1yH1mnfMBit_4shewYpRxzMoLoF");'></div>
+</div>
+</div>
+</header>
+<main class="px-4 sm:px-10 flex flex-1 justify-center py-5 md:py-10">
+<div class="layout-content-container flex flex-col w-full max-w-7xl">
+<!-- PageHeading Component -->
+<div class="flex flex-wrap justify-between gap-3 p-4">
+<p class="text-4xl font-black leading-tight tracking-[-0.033em] min-w-72">Centro de Ayuda y Políticas</p>
+</div>
+<div class="flex flex-col md:flex-row gap-8 mt-6">
+<!-- SideNavBar Component -->
+<aside class="w-full md:w-1/4">
+<div class="flex flex-col justify-between p-4 bg-white dark:bg-surface-dark rounded-xl h-full border border-black/5 dark:border-white/5">
+<div class="flex flex-col gap-4">
+<div class="flex flex-col">
+<h1 class="text-base font-medium leading-normal">Navegación</h1>
+<p class="text-sm font-normal leading-normal text-text-light-secondary dark:text-text-dark-secondary">Secciones Legales</p>
+</div>
+<nav class="flex flex-col gap-2">
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-black/5 dark:hover:bg-white/5 transition-colors" href="#envios">
+<span class="material-symbols-outlined">local_shipping</span>
+<p class="text-sm font-medium leading-normal">Envíos y Devoluciones</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg bg-primary/10 dark:bg-primary/20 text-primary" href="#privacidad">
+<span class="material-symbols-outlined fill">verified_user</span>
+<p class="text-sm font-medium leading-normal">Política de Privacidad y Términos</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-black/5 dark:hover:bg-white/5 transition-colors" href="#alcohol">
+<span class="material-symbols-outlined">no_drinks</span>
+<p class="text-sm font-medium leading-normal">Política de Alcohol</p>
+</a>
+</nav>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<div class="flex-1 space-y-12">
+<!-- Privacy Policy Section -->
+<section class="flex flex-col gap-4 p-6 bg-white dark:bg-surface-dark rounded-xl border border-black/5 dark:border-white/5" id="privacidad">
+<!-- TitleText Component -->
+<h1 class="text-2xl font-bold leading-tight tracking-[-0.015em] text-left">Política de Privacidad y Términos de Uso</h1>
+<!-- MetaText Component -->
+<p class="text-sm font-normal leading-normal pb-3 pt-1 text-text-light-secondary dark:text-text-dark-secondary">Última actualización: 1 de Octubre de 2023</p>
+<div class="prose prose-slate dark:prose-invert max-w-none prose-h2:text-xl prose-h2:font-semibold prose-p:leading-relaxed text-text-light-secondary dark:text-text-dark-secondary">
+<h2 class="text-text-light-primary dark:text-text-dark-primary">1. Recopilación de datos</h2>
+<p>Recopilamos información personal que nos proporcionas directamente, como tu nombre, dirección, correo electrónico y número de teléfono al registrarte o realizar una compra. También recopilamos datos de navegación de forma automática, como tu dirección IP y tipo de navegador, a través de cookies para mejorar tu experiencia en nuestro sitio.</p>
+<h2 class="text-text-light-primary dark:text-text-dark-primary">2. Uso de la información</h2>
+<p>La información recopilada se utiliza para procesar tus pedidos, personalizar tu experiencia de compra, comunicarnos contigo sobre promociones y novedades, y mejorar nuestros servicios. No compartimos tu información personal con terceros, excepto cuando sea necesario para cumplir con la ley o para la prestación de servicios esenciales como la logística de envío.</p>
+<h2 class="text-text-light-primary dark:text-text-dark-primary">3. Derechos del Usuario (ARCO)</h2>
+<p>Tienes derecho a Acceder, Rectificar, Cancelar u Oponerte al tratamiento de tus datos personales. Para ejercer estos derechos, por favor contáctanos a través de nuestro correo electrónico de soporte. Responderemos a tu solicitud en los plazos establecidos por la ley.</p>
+</div>
+<div class="pt-4 border-t border-black/10 dark:border-white/10">
+<p class="text-sm text-text-light-secondary dark:text-text-dark-secondary">Si tienes alguna pregunta sobre esta política, no dudes en <a class="text-primary font-medium hover:underline" href="#">contactarnos</a>.</p>
+</div>
+</section>
+<!-- Shipping and Returns Section -->
+<section class="flex flex-col gap-4 p-6 bg-white dark:bg-surface-dark rounded-xl border border-black/5 dark:border-white/5" id="envios">
+<h1 class="text-2xl font-bold leading-tight tracking-[-0.015em] text-left">Envíos y Devoluciones</h1>
+<div class="prose prose-slate dark:prose-invert max-w-none prose-h2:text-xl prose-h2:font-semibold prose-p:leading-relaxed text-text-light-secondary dark:text-text-dark-secondary">
+<h2 class="text-text-light-primary dark:text-text-dark-primary">Costos y Tiempos de Envío</h2>
+<p>Los costos de envío varían según la ubicación y el peso del pedido. El tiempo de entrega estimado es de 3 a 5 días hábiles para envíos nacionales. Recibirás un número de seguimiento por correo electrónico una vez que tu pedido haya sido despachado.</p>
+<h2 class="text-text-light-primary dark:text-text-dark-primary">Política de Devoluciones</h2>
+<p>Aceptamos devoluciones dentro de los 14 días posteriores a la recepción del producto, siempre que las botellas no hayan sido abiertas y se encuentren en su estado original. Si recibes un producto dañado, por favor contáctanos de inmediato con una fotografía del daño para gestionar un reemplazo o reembolso.</p>
+</div>
+</section>
+<!-- Alcohol Policy Section -->
+<section class="flex flex-col gap-4 p-6 bg-amber-50 dark:bg-yellow-900/20 rounded-xl border border-amber-200 dark:border-yellow-800/50" id="alcohol">
+<div class="flex items-center gap-4">
+<div class="flex items-center justify-center size-12 rounded-full bg-amber-100 dark:bg-yellow-900/30 text-amber-600 dark:text-amber-400">
+<span class="material-symbols-outlined text-3xl">error</span>
+</div>
+<h1 class="text-2xl font-bold leading-tight tracking-[-0.015em] text-amber-800 dark:text-amber-200">Política de Alcohol y Consumo Responsable</h1>
+</div>
+<div class="prose prose-slate dark:prose-invert max-w-none text-amber-700 dark:text-amber-300">
+<p class="font-medium">La venta de bebidas alcohólicas está estrictamente prohibida para menores de 18 años. Al realizar una compra en VinoEmporio, confirmas que tienes la edad legal para consumir alcohol en tu país de residencia.</p>
+<p>Se podrá requerir una verificación de edad al momento de la entrega. El repartidor está autorizado a solicitar una identificación oficial para confirmar la mayoría de edad del receptor. Fomentamos el consumo responsable de nuestros productos. Beber con moderación.</p>
+</div>
+</section>
+</div>
+</div>
+</div>
+</main>
+</div>
+</div>
+</body>
+    </div>
+  </th:block>
+</html>

@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Gestión de Catálogo de Vinos</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Work+Sans:ital,wght@0,100..900;1,100..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings:
+            'FILL' 0,
+            'wght' 400,
+            'GRAD' 0,
+            'opsz' 24
+        }
+    </style>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#dc1829",
+              "background-light": "#f8f6f6",
+              "background-dark": "#211112",
+            },
+            fontFamily: {
+              "display": ["Work Sans"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display">
+<div class="flex min-h-screen">
+<!-- SideNavBar -->
+<aside class="w-64 flex-shrink-0 bg-[#2b1718] p-4 flex flex-col justify-between">
+<div class="flex flex-col gap-8">
+<div class="flex items-center gap-3 px-2">
+<span class="material-symbols-outlined text-primary text-4xl">wine_bar</span>
+<h1 class="text-white text-xl font-bold">Bodega Digital</h1>
+</div>
+<nav class="flex flex-col gap-2">
+<a class="flex items-center gap-3 px-3 py-2 text-white/70 hover:text-white hover:bg-white/10 rounded-lg" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<p class="text-sm font-medium">Dashboard</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg bg-primary/30 text-white" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1">liquor</span>
+<p class="text-sm font-medium">Vinos</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-white/70 hover:text-white hover:bg-white/10 rounded-lg" href="#">
+<span class="material-symbols-outlined">receipt_long</span>
+<p class="text-sm font-medium">Pedidos</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-white/70 hover:text-white hover:bg-white/10 rounded-lg" href="#">
+<span class="material-symbols-outlined">group</span>
+<p class="text-sm font-medium">Clientes</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-white/70 hover:text-white hover:bg-white/10 rounded-lg" href="#">
+<span class="material-symbols-outlined">bar_chart</span>
+<p class="text-sm font-medium">Analíticas</p>
+</a>
+</nav>
+</div>
+<div class="flex flex-col gap-2">
+<a class="flex items-center gap-3 px-3 py-2 text-white/70 hover:text-white hover:bg-white/10 rounded-lg" href="#">
+<span class="material-symbols-outlined">settings</span>
+<p class="text-sm font-medium">Ajustes</p>
+</a>
+<div class="border-t border-white/10 my-2"></div>
+<div class="flex items-center gap-3 p-2">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10" data-alt="Admin user avatar" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDlhEppZ7waN3m1f5DuSZytEnINDmvdnG2AaXFKpgRUo0s8hNYcqcv56t8fg1rNHdbGCHh8nzIXcM7eLNmIk0EHDdibZyLPH2kcmzH4QDcjiWLuKCOvrE-BXXvOO2ZNevvmyRV4nIgmY1VTnrk011OIOdHZV__l0zA2kUcrqVYzheZsaZfkLSpCzl7Y-hSOmsaWru99VhItJ8mnGvhYXPmyzvUXXhfcRvkprybt-0NLraoLBYoX1ngV8bg-4hvM3DIbo1zmaJMm54hp");'></div>
+<div class="flex flex-col">
+<h1 class="text-white text-base font-medium">Admin</h1>
+<p class="text-white/50 text-sm font-normal">Bodega Digital</p>
+</div>
+</div>
+<button class="flex w-full cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-primary text-white text-sm font-bold tracking-wide">
+<span>Cerrar Sesión</span>
+</button>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="flex-1 p-8 overflow-x-auto">
+<div class="max-w-7xl mx-auto">
+<!-- PageHeading -->
+<header class="flex flex-wrap justify-between items-center gap-4 mb-6">
+<h1 class="text-white text-4xl font-black tracking-tight">Gestión de Catálogo de Vinos</h1>
+<button class="flex items-center gap-2 min-w-[84px] cursor-pointer justify-center overflow-hidden rounded-lg h-10 px-5 bg-primary text-white text-sm font-bold">
+<span class="material-symbols-outlined">add</span>
+<span class="truncate">Añadir Nuevo Vino</span>
+</button>
+</header>
+<!-- Search and Filters -->
+<div class="mb-6 flex flex-col md:flex-row gap-4">
+<!-- SearchBar -->
+<div class="flex-grow">
+<label class="relative flex items-center h-12 w-full">
+<span class="material-symbols-outlined text-white/50 absolute left-4">search</span>
+<input class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-white focus:outline-0 focus:ring-2 focus:ring-primary/50 border-none bg-[#2b1718] h-full placeholder:text-white/50 pl-12 pr-4 text-base font-normal" placeholder="Buscar vino por nombre..." value=""/>
+</label>
+</div>
+<!-- Chips -->
+<div class="flex gap-3 items-center">
+<button class="flex h-12 shrink-0 items-center justify-center gap-x-2 rounded-lg bg-[#2b1718] pl-4 pr-3 text-white/70 hover:text-white">
+<p class="text-sm font-medium">Tipo de Vino</p>
+<span class="material-symbols-outlined text-lg">expand_more</span>
+</button>
+<button class="flex h-12 shrink-0 items-center justify-center gap-x-2 rounded-lg bg-[#2b1718] pl-4 pr-3 text-white/70 hover:text-white">
+<p class="text-sm font-medium">Bodega</p>
+<span class="material-symbols-outlined text-lg">expand_more</span>
+</button>
+<button class="flex h-12 shrink-0 items-center justify-center gap-x-2 rounded-lg bg-[#2b1718] pl-4 pr-3 text-white/70 hover:text-white">
+<p class="text-sm font-medium">Stock</p>
+<span class="material-symbols-outlined text-lg">expand_more</span>
+</button>
+</div>
+</div>
+<!-- Table -->
+<div class="overflow-hidden rounded-xl border border-white/10 bg-[#2b1718]">
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead class="bg-white/5">
+<tr>
+<th class="px-6 py-4 text-left text-white text-xs font-medium uppercase tracking-wider">Imagen</th>
+<th class="px-6 py-4 text-left text-white text-xs font-medium uppercase tracking-wider">Nombre del Vino</th>
+<th class="px-6 py-4 text-left text-white text-xs font-medium uppercase tracking-wider">Bodega</th>
+<th class="px-6 py-4 text-left text-white text-xs font-medium uppercase tracking-wider">Año</th>
+<th class="px-6 py-4 text-left text-white text-xs font-medium uppercase tracking-wider">Tipo</th>
+<th class="px-6 py-4 text-left text-white text-xs font-medium uppercase tracking-wider">Precio</th>
+<th class="px-6 py-4 text-left text-white text-xs font-medium uppercase tracking-wider">Stock</th>
+<th class="px-6 py-4 text-left text-white text-xs font-medium uppercase tracking-wider">Estado</th>
+<th class="px-6 py-4 text-right text-white text-xs font-medium uppercase tracking-wider">Acciones</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-white/10">
+<tr class="hover:bg-white/5">
+<td class="px-6 py-4 whitespace-nowrap">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-md w-12 h-12" data-alt="Bottle of Reserva Especial 2018" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBwNrX5fNKV3nqQci4S4Z7hsFrCNjbYBjQfUiUzyZAE1-CCiiGIfxUiKIQerdkCb0Oi0Nyf6eSvfMQz1VWvhxGN7AfhvmakLPeQ5i2pvbM1cEvDwfWImJ2k4WxLlrmppIzMvm0oXIXaLllQ34bhI9AMNYOfP4JE2HvrYtc_LOOD5l92AYfc86ZiAJEG5wgwJ5uE7TyzWZaQBXLsUEALrtvr-rOMyqhDXG7jCJLfiC-q9pNcCpnFAqZB9z5Gcp3cCLs3xRWdgcZu3N1V");'></div>
+</td>
+<td class="px-6 py-4 whitespace-nowrap text-white font-medium text-sm">Reserva Especial 2018</td>
+<td class="px-6 py-4 whitespace-nowrap text-white/70 text-sm">Viñedos del Sol</td>
+<td class="px-6 py-4 whitespace-nowrap text-white/70 text-sm">2018</td>
+<td class="px-6 py-4 whitespace-nowrap text-white/70 text-sm">Tinto</td>
+<td class="px-6 py-4 whitespace-nowrap text-white/70 text-sm">€25.50</td>
+<td class="px-6 py-4 whitespace-nowrap">
+<div class="flex items-center gap-2">
+<div class="w-20 overflow-hidden rounded-full bg-green-500/20"><div class="h-2 rounded-full bg-green-500" style="width: 85%;"></div></div>
+<p class="text-white text-sm font-medium">75</p>
+</div>
+</td>
+<td class="px-6 py-4 whitespace-nowrap">
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox" value=""/>
+<div class="w-11 h-6 bg-gray-600 rounded-full peer peer-focus:ring-2 peer-focus:ring-primary/50 dark:bg-gray-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-0.5 after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all dark:border-gray-600 peer-checked:bg-primary"></div>
+</label>
+</td>
+<td class="px-6 py-4 whitespace-nowrap text-right">
+<button class="p-2 text-white/70 hover:text-white hover:bg-white/10 rounded-full"><span class="material-symbols-outlined text-lg">edit</span></button>
+<button class="p-2 text-red-500/70 hover:text-red-500 hover:bg-red-500/10 rounded-full"><span class="material-symbols-outlined text-lg">delete</span></button>
+</td>
+</tr>
+<tr class="hover:bg-white/5">
+<td class="px-6 py-4 whitespace-nowrap">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-md w-12 h-12" data-alt="Bottle of Sauvignon Blanc 2022" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAc_TmhZIHxwkgxPHyM0WKadh6IQfj30LQ4VZJfAXRgInDjlbMt4HDW619MO77uCS_99UFc9Q4LxoE63NK2Y6lmuegYgb7ICLZIMAZjm2wOjJOEvZchrVWNuWaGPofi1O_3XUOtPbo7sa_DW6OPrIi5mDt9oLWjnus6hZo8D0cvNkdd2zneNMWnoV9SHqPna9CyOhDtcwQuOrG2w3Y0sLg1pC-s3-dr_MjPqBeB0TmGFeXktreFsoEEsVMzdfb-JDc326RNO09bPO1N");'></div>
+</td>
+<td class="px-6 py-4 whitespace-nowrap text-white font-medium text-sm">Sauvignon Blanc 2022</td>
+<td class="px-6 py-4 whitespace-nowrap text-white/70 text-sm">Bodega La Luna</td>
+<td class="px-6 py-4 whitespace-nowrap text-white/70 text-sm">2022</td>
+<td class="px-6 py-4 whitespace-nowrap text-white/70 text-sm">Blanco</td>
+<td class="px-6 py-4 whitespace-nowrap text-white/70 text-sm">€18.00</td>
+<td class="px-6 py-4 whitespace-nowrap">
+<div class="flex items-center gap-2">
+<div class="w-20 overflow-hidden rounded-full bg-yellow-500/20"><div class="h-2 rounded-full bg-yellow-500" style="width: 17%;"></div></div>
+<p class="text-white text-sm font-medium">15</p>
+</div>
+</td>
+<td class="px-6 py-4 whitespace-nowrap">
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox" value=""/>
+<div class="w-11 h-6 bg-gray-600 rounded-full peer peer-focus:ring-2 peer-focus:ring-primary/50 dark:bg-gray-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-0.5 after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all dark:border-gray-600 peer-checked:bg-primary"></div>
+</label>
+</td>
+<td class="px-6 py-4 whitespace-nowrap text-right">
+<button class="p-2 text-white/70 hover:text-white hover:bg-white/10 rounded-full"><span class="material-symbols-outlined text-lg">edit</span></button>
+<button class="p-2 text-red-500/70 hover:text-red-500 hover:bg-red-500/10 rounded-full"><span class="material-symbols-outlined text-lg">delete</span></button>
+</td>
+</tr>
+<tr class="hover:bg-white/5">
+<td class="px-6 py-4 whitespace-nowrap">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-md w-12 h-12" data-alt="Bottle of Rosado Veraniego" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuB4zjMOWbAnEZ0yRQ5vx2d5M0DEBjr8ncvwLj8I3JVvQ9rLi9Ff5DVC_I_NonBYdJzFexd8IqT6dNdW4vNWJMFkpj_IdbkzBgNw6qQYdReZ626y2uYa9hzLZo_FVV4yNjNCS7SW7fXBysfSCI2YaH-7BcbUtmjGkGpnVqe5d1wyNKyN5inBr8--Ld0o2_gVoQhLuNslVHrXqQ3-mhbh4XIzx1VKtFlu04KJsbTxXeOOYTRm3kzuIbnzn7QJ_ZD3Pugrpcz0ZrPd9k3D");'></div>
+</td>
+<td class="px-6 py-4 whitespace-nowrap text-white font-medium text-sm">Rosado Veraniego</td>
+<td class="px-6 py-4 whitespace-nowrap text-white/70 text-sm">Finca Las Flores</td>
+<td class="px-6 py-4 whitespace-nowrap text-white/70 text-sm">2023</td>
+<td class="px-6 py-4 whitespace-nowrap text-white/70 text-sm">Rosado</td>
+<td class="px-6 py-4 whitespace-nowrap text-white/70 text-sm">€15.75</td>
+<td class="px-6 py-4 whitespace-nowrap">
+<div class="flex items-center gap-2">
+<div class="w-20 overflow-hidden rounded-full bg-red-500/20"><div class="h-2 rounded-full bg-red-500" style="width: 2%;"></div></div>
+<p class="text-white text-sm font-medium">0</p>
+</div>
+</td>
+<td class="px-6 py-4 whitespace-nowrap">
+<label class="relative inline-flex items-center cursor-pointer">
+<input class="sr-only peer" type="checkbox" value=""/>
+<div class="w-11 h-6 bg-gray-600 rounded-full peer peer-focus:ring-2 peer-focus:ring-primary/50 dark:bg-gray-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-0.5 after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all dark:border-gray-600 peer-checked:bg-primary"></div>
+</label>
+</td>
+<td class="px-6 py-4 whitespace-nowrap text-right">
+<button class="p-2 text-white/70 hover:text-white hover:bg-white/10 rounded-full"><span class="material-symbols-outlined text-lg">edit</span></button>
+<button class="p-2 text-red-500/70 hover:text-red-500 hover:bg-red-500/10 rounded-full"><span class="material-symbols-outlined text-lg">delete</span></button>
+</td>
+</tr>
+<tr class="hover:bg-white/5">
+<td class="px-6 py-4 whitespace-nowrap">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-md w-12 h-12" data-alt="Bottle of Brut Nature" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBazbe1VtZxWfvn44QBxPkLDjRk8nE1YHLL1yRKwSoMO647FCpo7P48cBrgwfuiH1r6Ri0gawLDiPTQytzO1rHzHYdFdkXXZKEdDXlEuW4kp8Gt87wnrP5BMfts_q88Crj9T-okrRhTlQalGP9mSZjCvVYJhhoapv2S5vMClCyuMhY00ew_WzPh0GrAPhmlZGzB67Ipk9qZU_t4mZmTpu83tVAwPkz0ao-oyscI59joojYG2AvT3AbMGJlyHGl5IiDz5HtYl3XU9rvK");'></div>
+</td>
+<td class="px-6 py-4 whitespace-nowrap text-white font-medium text-sm">Brut Nature</td>
+<td class="px-6 py-4 whitespace-nowrap text-white/70 text-sm">Cavas del Rey</td>
+<td class="px-6 py-4 whitespace-nowrap text-white/70 text-sm">2020</td>
+<td class="px-6 py-4 whitespace-nowrap text-white/70 text-sm">Espumoso</td>
+<td class="px-6 py-4 whitespace-nowrap text-white/70 text-sm">€32.00</td>
+<td class="px-6 py-4 whitespace-nowrap">
+<div class="flex items-center gap-2">
+<div class="w-20 overflow-hidden rounded-full bg-green-500/20"><div class="h-2 rounded-full bg-green-500" style="width: 45%;"></div></div>
+<p class="text-white text-sm font-medium">40</p>
+</div>
+</td>
+<td class="px-6 py-4 whitespace-nowrap">
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox" value=""/>
+<div class="w-11 h-6 bg-gray-600 rounded-full peer peer-focus:ring-2 peer-focus:ring-primary/50 dark:bg-gray-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-0.5 after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all dark:border-gray-600 peer-checked:bg-primary"></div>
+</label>
+</td>
+<td class="px-6 py-4 whitespace-nowrap text-right">
+<button class="p-2 text-white/70 hover:text-white hover:bg-white/10 rounded-full"><span class="material-symbols-outlined text-lg">edit</span></button>
+<button class="p-2 text-red-500/70 hover:text-red-500 hover:bg-red-500/10 rounded-full"><span class="material-symbols-outlined text-lg">delete</span></button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Configuración de la Tienda - Vinoteca Suprema</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Work+Sans:ital,wght@0,100..900;1,100..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<style>
+      .material-symbols-outlined {
+        font-variation-settings:
+        'FILL' 0,
+        'wght' 400,
+        'GRAD' 0,
+        'opsz' 24
+      }
+    </style>
+<script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#dc1829",
+              "background-light": "#f8f6f6",
+              "background-dark": "#211112",
+            },
+            fontFamily: {
+              "display": ["Work Sans"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display">
+<div class="relative flex min-h-screen w-full">
+<!-- SideNavBar -->
+<aside class="flex h-screen w-64 flex-col bg-[#221113] p-4 sticky top-0">
+<div class="flex flex-col gap-4">
+<div class="flex items-center gap-3">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10" data-alt="Logotipo de Vinoteca Suprema, un racimo de uvas estilizado en tonos borgoña" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDH6MZm1tbXoftl4tuCVLLtxS0M5H7Y1-3QyABHFfe-OYfIZGigJUK7NwqyrpWaDyZUf_PcXjhw3GwyXRfNJrD7S7eXjlmffDXQYKIBSn4ypRZfRKfbGvri7wJ7WXng1UDvetREOU5XYhgX1116P2EzqxF1JRcdqDyYSGQMSPeEFSBy5sJiRM4m4M4klbGj3NsJsyYAjfnxBw18LzrWOA8817R-9qMB0sxsY5d8NUktjjayDZ1H2bA2IdME0yizrdFb-NPVEaZ5DKzT");'></div>
+<div class="flex flex-col">
+<h1 class="text-white text-base font-medium leading-normal">Vinoteca Suprema</h1>
+<p class="text-[#c89398] text-sm font-normal leading-normal">Administrador</p>
+</div>
+</div>
+<nav class="flex flex-col gap-2 mt-4">
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-white hover:bg-[#472427]/70 transition-colors" href="#">
+<span class="material-symbols-outlined">receipt_long</span>
+<p class="text-sm font-medium leading-normal">Pedidos</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-white hover:bg-[#472427]/70 transition-colors" href="#">
+<span class="material-symbols-outlined">liquor</span>
+<p class="text-sm font-medium leading-normal">Productos</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-white hover:bg-[#472427]/70 transition-colors" href="#">
+<span class="material-symbols-outlined">group</span>
+<p class="text-sm font-medium leading-normal">Clientes</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg bg-[#472427]" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1">settings</span>
+<p class="text-white text-sm font-medium leading-normal">Configuración</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-white hover:bg-[#472427]/70 transition-colors" href="#">
+<span class="material-symbols-outlined">bar_chart</span>
+<p class="text-sm font-medium leading-normal">Analíticas</p>
+</a>
+</nav>
+</div>
+<div class="mt-auto flex flex-col gap-4">
+<button class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-primary text-white text-sm font-bold leading-normal tracking-[0.015em] hover:bg-primary/90 transition-colors">
+<span class="truncate">Ver Tienda</span>
+</button>
+<div class="flex flex-col gap-1">
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-white hover:bg-[#472427]/70 transition-colors" href="#">
+<span class="material-symbols-outlined">help</span>
+<p class="text-sm font-medium leading-normal">Ayuda</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-white hover:bg-[#472427]/70 transition-colors" href="#">
+<span class="material-symbols-outlined">logout</span>
+<p class="text-sm font-medium leading-normal">Cerrar Sesión</p>
+</a>
+</div>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="flex-1 p-8">
+<div class="max-w-7xl mx-auto">
+<!-- PageHeading -->
+<header class="flex flex-wrap justify-between gap-3 mb-6">
+<div class="flex min-w-72 flex-col gap-3">
+<h1 class="text-gray-900 dark:text-white text-4xl font-black leading-tight tracking-[-0.033em]">Configuración de la Tienda</h1>
+<p class="text-gray-500 dark:text-[#c89398] text-base font-normal leading-normal">Administra los métodos de pago, envíos e información general de tu e-commerce.</p>
+</div>
+</header>
+<!-- Tabs Container -->
+<div class="w-full">
+<!-- Tabs Navigation -->
+<div class="border-b border-gray-200 dark:border-[#653438]">
+<nav class="flex gap-8 -mb-px">
+<a class="flex flex-col items-center justify-center border-b-[3px] border-b-primary pb-[13px] pt-4" href="#">
+<p class="text-gray-900 dark:text-white text-sm font-bold leading-normal tracking-[0.015em]">Métodos de Pago</p>
+</a>
+<a class="flex flex-col items-center justify-center border-b-[3px] border-b-transparent text-gray-500 dark:text-[#c89398] pb-[13px] pt-4 hover:border-primary/50 hover:text-gray-700 dark:hover:text-white transition-colors" href="#">
+<p class="text-sm font-bold leading-normal tracking-[0.015em]">Zonas de Envío</p>
+</a>
+<a class="flex flex-col items-center justify-center border-b-[3px] border-b-transparent text-gray-500 dark:text-[#c89398] pb-[13px] pt-4 hover:border-primary/50 hover:text-gray-700 dark:hover:text-white transition-colors" href="#">
+<p class="text-sm font-bold leading-normal tracking-[0.015em]">Tasas de Entrega</p>
+</a>
+<a class="flex flex-col items-center justify-center border-b-[3px] border-b-transparent text-gray-500 dark:text-[#c89398] pb-[13px] pt-4 hover:border-primary/50 hover:text-gray-700 dark:hover:text-white transition-colors" href="#">
+<p class="text-sm font-bold leading-normal tracking-[0.015em]">Información de la Tienda</p>
+</a>
+</nav>
+</div>
+<!-- Tab Content -->
+<div class="pt-8">
+<div class="flex justify-between items-center mb-6">
+<h2 class="text-2xl font-bold text-gray-900 dark:text-white">Pasarelas de Pago</h2>
+<button class="flex items-center gap-2 min-w-[84px] max-w-[480px] cursor-pointer justify-center overflow-hidden rounded-lg h-10 px-4 bg-primary text-white text-sm font-bold leading-normal tracking-[0.015em] hover:bg-primary/90 transition-colors">
+<span class="material-symbols-outlined">add</span>
+<span class="truncate">Añadir Método</span>
+</button>
+</div>
+<div class="flex flex-col divide-y divide-gray-200 dark:divide-[#653438] bg-white dark:bg-[#221113] rounded-xl shadow-sm border border-gray-200 dark:border-[#653438]">
+<!-- ListItem Stripe -->
+<div class="flex items-center gap-4 px-6 py-4 justify-between">
+<div class="flex items-center gap-4">
+<div class="bg-center bg-no-repeat aspect-square bg-contain size-10" data-alt="Logotipo de Stripe" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAm0PjPoyd3ols9XCupyNJWfWt1vJX9rH7unqGatYTVX1hbV32m4LJexFl21xn3pMMPIEGQzJiJ2f1amJEiSHpmfDU0o91BmRDBBNPisJ8C5OkuZN5vjfICt9VYAJ2IOU8YjUgGPxKefsLUoQQX0d_wk0pzoIz231ttNfwhWJXnf_wTozHVR5t-_tn8fos5Ph4SEfEggIQPbLYuTvVUT29W3I6Ih48mVqKPaz96-wUYZJDSY6nt6Ud58Vxx85LVJC9bqF-9weAhR5F1");'></div>
+<p class="text-gray-800 dark:text-white text-base font-normal leading-normal flex-1 truncate">Stripe (Tarjetas de Crédito/Débito)</p>
+</div>
+<div class="flex items-center gap-4">
+<button class="flex items-center gap-2 text-sm text-gray-600 dark:text-gray-300 hover:text-primary dark:hover:text-primary transition-colors">
+<span class="material-symbols-outlined">edit</span>
+                                        Configurar
+                                    </button>
+<label class="relative flex h-[31px] w-[51px] cursor-pointer items-center rounded-full border-none bg-gray-200 dark:bg-[#472427] p-0.5 has-[:checked]:bg-primary">
+<div class="h-full w-[27px] rounded-full bg-white transition-transform duration-300 ease-in-out" style="box-shadow: rgba(0, 0, 0, 0.15) 0px 3px 8px, rgba(0, 0, 0, 0.06) 0px 3px 1px;"></div>
+<input checked="" class="invisible absolute" type="checkbox"/>
+</label>
+</div>
+</div>
+<!-- ListItem PayPal -->
+<div class="flex items-center gap-4 px-6 py-4 justify-between">
+<div class="flex items-center gap-4">
+<div class="bg-center bg-no-repeat aspect-square bg-contain size-10" data-alt="Logotipo de PayPal" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCyjZhkMa3ekIkz3IJTi1nVzrxxhfbe7yWMBjEmaHOjkdfeIDx7EmqpYztCJb3pksMS0VOicaptJWrhE4Me67-A9tWlPvluVN57gfZ9_b52dmAnWcBGYIRsdFfmIIRdzDard21a0tXI-79Ld8f1zxrKscyAj4_alsWgUVz3fk7tq3s96Ah0gm249bjdmDVVPQEmMdZ9cGkjzavuYYryoG1n-gCtZguLeP7ged0dkHDg4U9-YpkPVNLr5HFOWJ3DhHi69-Oq4OqJr9r4");'></div>
+<p class="text-gray-800 dark:text-white text-base font-normal leading-normal flex-1 truncate">PayPal</p>
+</div>
+<div class="flex items-center gap-4">
+<button class="flex items-center gap-2 text-sm text-gray-600 dark:text-gray-300 hover:text-primary dark:hover:text-primary transition-colors">
+<span class="material-symbols-outlined">edit</span>
+                                        Configurar
+                                    </button>
+<label class="relative flex h-[31px] w-[51px] cursor-pointer items-center rounded-full border-none bg-gray-200 dark:bg-[#472427] p-0.5 has-[:checked]:bg-primary">
+<div class="h-full w-[27px] rounded-full bg-white transition-transform duration-300 ease-in-out" style="box-shadow: rgba(0, 0, 0, 0.15) 0px 3px 8px, rgba(0, 0, 0, 0.06) 0px 3px 1px;"></div>
+<input checked="" class="invisible absolute" type="checkbox"/>
+</label>
+</div>
+</div>
+<!-- ListItem Mercado Pago -->
+<div class="flex items-center gap-4 px-6 py-4 justify-between">
+<div class="flex items-center gap-4">
+<div class="bg-center bg-no-repeat aspect-square bg-contain size-10" data-alt="Logotipo de Mercado Pago" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuA-ZCYk4Pr1Zv-se4YrQugfhorWgrr9ySurrkOYmcad8ZUkIlR6-r7VXh8y1yma9FYUC6pGXEqHN1N4PAIj9ga2ntdkSlyqiR_TEcSRBbKTO1tvpj1r9y0DAiz-oyHGd1fur-YUCzBLKqOqmMWMQ3INUATYB0zQ9Zqu1tT6HeInZ1locOu14QDLABSroXhugVMlfy1Ljl9B85ml4PSM16k8RxcyKWdOBztP1ZK3HIRCaqQ6jouL1nTeHJKUnyPG526NsfhnPyujbfNc");'></div>
+<p class="text-gray-800 dark:text-white text-base font-normal leading-normal flex-1 truncate">Mercado Pago</p>
+</div>
+<div class="flex items-center gap-4">
+<button class="flex items-center gap-2 text-sm text-gray-600 dark:text-gray-300 hover:text-primary dark:hover:text-primary transition-colors">
+<span class="material-symbols-outlined">edit</span>
+                                        Configurar
+                                    </button>
+<label class="relative flex h-[31px] w-[51px] cursor-pointer items-center rounded-full border-none bg-gray-200 dark:bg-[#472427] p-0.5 has-[:checked]:bg-primary">
+<div class="h-full w-[27px] rounded-full bg-white transition-transform duration-300 ease-in-out" style="box-shadow: rgba(0, 0, 0, 0.15) 0px 3px 8px, rgba(0, 0, 0, 0.06) 0px 3px 1px;"></div>
+<input class="invisible absolute" type="checkbox"/>
+</label>
+</div>
+</div>
+<!-- ListItem Bank Transfer -->
+<div class="flex items-center gap-4 px-6 py-4 justify-between">
+<div class="flex items-center gap-4">
+<div class="flex items-center justify-center size-10 bg-gray-100 dark:bg-[#472427] rounded-lg">
+<span class="material-symbols-outlined text-gray-600 dark:text-gray-300">account_balance</span>
+</div>
+<p class="text-gray-800 dark:text-white text-base font-normal leading-normal flex-1 truncate">Transferencia Bancaria</p>
+</div>
+<div class="flex items-center gap-4">
+<button class="flex items-center gap-2 text-sm text-gray-600 dark:text-gray-300 hover:text-primary dark:hover:text-primary transition-colors">
+<span class="material-symbols-outlined">edit</span>
+                                        Configurar
+                                    </button>
+<label class="relative flex h-[31px] w-[51px] cursor-pointer items-center rounded-full border-none bg-gray-200 dark:bg-[#472427] p-0.5 has-[:checked]:bg-primary">
+<div class="h-full w-[27px] rounded-full bg-white transition-transform duration-300 ease-in-out" style="box-shadow: rgba(0, 0, 0, 0.15) 0px 3px 8px, rgba(0, 0, 0, 0.06) 0px 3px 1px;"></div>
+<input class="invisible absolute" type="checkbox"/>
+</label>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

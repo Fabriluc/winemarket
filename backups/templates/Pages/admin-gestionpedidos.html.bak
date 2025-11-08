@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+
+<html class="light" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>VinoCommerce - Gestión de Pedidos</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#222A45",
+            "background-light": "#f6f6f8",
+            "background-dark": "#101622",
+            "pending": "#FFC107",
+            "paid": "#007BFF",
+            "shipped": "#6610F2",
+            "delivered": "#28A745",
+            "cancelled": "#DC3545",
+          },
+          fontFamily: {
+            "display": ["Inter", "sans-serif"]
+          },
+          borderRadius: {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+        },
+      },
+    }
+  </script>
+</head>
+<body class="font-display bg-background-light dark:bg-background-dark">
+<div class="relative flex h-auto min-h-screen w-full flex-col group/design-root overflow-x-hidden">
+<div class="layout-container flex h-full grow flex-col">
+<!-- TopNavBar -->
+<header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-slate-200 dark:border-slate-800 px-10 py-3 bg-background-light dark:bg-background-dark sticky top-0 z-10">
+<div class="flex items-center gap-4 text-slate-900 dark:text-slate-100">
+<div class="size-6 text-primary dark:text-white">
+<svg fill="currentColor" viewbox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+<path clip-rule="evenodd" d="M39.475 21.6262C40.358 21.4363 40.6863 21.5589 40.7581 21.5934C40.7876 21.655 40.8547 21.857 40.8082 22.3336C40.7408 23.0255 40.4502 24.0046 39.8572 25.2301C38.6799 27.6631 36.5085 30.6631 33.5858 33.5858C30.6631 36.5085 27.6632 38.6799 25.2301 39.8572C24.0046 40.4502 23.0255 40.7407 22.3336 40.8082C21.8571 40.8547 21.6551 40.7875 21.5934 40.7581C21.5589 40.6863 21.4363 40.358 21.6262 39.475C21.8562 38.4054 22.4689 36.9657 23.5038 35.2817C24.7575 33.2417 26.5497 30.9744 28.7621 28.762C30.9744 26.5497 33.2417 24.7574 35.2817 23.5037C36.9657 22.4689 38.4054 21.8562 39.475 21.6262ZM4.41189 29.2403L18.7597 43.5881C19.8813 44.7097 21.4027 44.9179 22.7217 44.7893C24.0585 44.659 25.5148 44.1631 26.9723 43.4579C29.9052 42.0387 33.2618 39.5667 36.4142 36.4142C39.5667 33.2618 42.0387 29.9052 43.4579 26.9723C44.1631 25.5148 44.659 24.0585 44.7893 22.7217C44.9179 21.4027 44.7097 19.8813 43.5881 18.7597L29.2403 4.41187C27.8527 3.02428 25.8765 3.02573 24.2861 3.36776C22.6081 3.72863 20.7334 4.58419 18.8396 5.74801C16.4978 7.18716 13.9881 9.18353 11.5858 11.5858C9.18354 13.988 7.18717 16.4978 5.74802 18.8396C4.58421 20.7334 3.72865 22.6081 3.36778 24.2861C3.02574 25.8765 3.02429 27.8527 4.41189 29.2403Z" fill-rule="evenodd"></path>
+</svg>
+</div>
+<h2 class="text-slate-900 dark:text-slate-100 text-lg font-bold leading-tight tracking-[-0.015em]">VinoCommerce</h2>
+</div>
+<div class="flex flex-1 justify-center gap-8">
+<a class="text-slate-600 dark:text-slate-400 text-sm font-medium leading-normal hover:text-primary dark:hover:text-white" href="#">Dashboard</a>
+<a class="text-slate-600 dark:text-slate-400 text-sm font-medium leading-normal hover:text-primary dark:hover:text-white" href="#">Products</a>
+<a class="text-primary dark:text-white text-sm font-bold leading-normal" href="#">Orders</a>
+<a class="text-slate-600 dark:text-slate-400 text-sm font-medium leading-normal hover:text-primary dark:hover:text-white" href="#">Customers</a>
+</div>
+<div class="flex items-center gap-4">
+<button class="flex max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 bg-slate-200/50 dark:bg-slate-800/50 text-slate-800 dark:text-slate-200 gap-2 text-sm font-bold leading-normal tracking-[0.015em] min-w-0 px-2.5 hover:bg-slate-200 dark:hover:bg-slate-800">
+<span class="material-symbols-outlined text-lg">notifications</span>
+</button>
+<button class="flex max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 bg-slate-200/50 dark:bg-slate-800/50 text-slate-800 dark:text-slate-200 gap-2 text-sm font-bold leading-normal tracking-[0.015em] min-w-0 px-2.5 hover:bg-slate-200 dark:hover:bg-slate-800">
+<span class="material-symbols-outlined text-lg">help</span>
+</button>
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10" data-alt="User profile picture" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuB25X-tBHOiOM4_l8nRvSdykJfcgnEz0onX5fSuc1eqc1BVUrKKR3H5plZ1Mk4Upk4pm73sEi0GUor5cZUq8VpBGXJhJPc1M4slrWZXzjg91-YivZxq4GrfOvewWYLRNAQdO6S7U_nQ36hriv9qQbhEuMOoIdl56FUttVZG9z5K16zzOy16N6NmegyPu9NebPLabbkkteVch5aOdrwEhEyOaP5t2yXrFxInTJgVHe2Zg39wbndR5alNFqLlOhVORvV18XYpUQCM8xXC");'></div>
+</div>
+</header>
+<main class="px-4 sm:px-10 lg:px-20 flex flex-1 justify-center py-5">
+<div class="layout-content-container flex flex-col w-full max-w-7xl flex-1 gap-6">
+<!-- PageHeading -->
+<div class="flex flex-wrap justify-between gap-4 items-center">
+<h1 class="text-slate-900 dark:text-slate-100 text-4xl font-black leading-tight tracking-[-0.033em]">Gestión de Pedidos</h1>
+<button class="flex items-center justify-center gap-2 h-10 px-4 text-sm font-bold text-white bg-primary rounded-lg hover:bg-primary/90">
+<span class="material-symbols-outlined">add</span>
+<span>Nuevo Pedido</span>
+</button>
+</div>
+<!-- Controls: Search & Chips -->
+<div class="flex flex-col md:flex-row gap-4 justify-between items-center">
+<!-- SearchBar -->
+<div class="w-full md:max-w-md">
+<label class="flex flex-col min-w-40 h-12 w-full">
+<div class="flex w-full flex-1 items-stretch rounded-lg h-full">
+<div class="text-slate-500 dark:text-slate-400 flex bg-white dark:bg-slate-800/50 items-center justify-center pl-4 rounded-l-lg border-y border-l border-slate-200 dark:border-slate-700">
+<span class="material-symbols-outlined text-xl">search</span>
+</div>
+<input class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-r-lg text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-primary/50 border-y border-r border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800/50 h-full placeholder:text-slate-500 dark:placeholder:text-slate-400 px-4 text-sm font-normal leading-normal" placeholder="Buscar por ID, nombre de cliente..." value=""/>
+</div>
+</label>
+</div>
+<!-- Chips -->
+<div class="flex gap-2 p-1 overflow-x-auto">
+<button class="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-lg bg-primary/20 dark:bg-primary/30 px-4">
+<p class="text-primary dark:text-white text-sm font-medium leading-normal">Todos</p>
+</button>
+<button class="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-lg bg-transparent hover:bg-slate-200 dark:hover:bg-slate-800 px-4">
+<p class="text-slate-700 dark:text-slate-300 text-sm font-medium leading-normal">Pendientes</p>
+</button>
+<button class="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-lg bg-transparent hover:bg-slate-200 dark:hover:bg-slate-800 px-4">
+<p class="text-slate-700 dark:text-slate-300 text-sm font-medium leading-normal">Pagados</p>
+</button>
+<button class="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-lg bg-transparent hover:bg-slate-200 dark:hover:bg-slate-800 px-4">
+<p class="text-slate-700 dark:text-slate-300 text-sm font-medium leading-normal">Enviados</p>
+</button>
+<button class="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-lg bg-transparent hover:bg-slate-200 dark:hover:bg-slate-800 px-4">
+<p class="text-slate-700 dark:text-slate-300 text-sm font-medium leading-normal">Entregados</p>
+</button>
+</div>
+</div>
+<!-- Table -->
+<div class="w-full @container">
+<div class="flex overflow-hidden rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-background-dark/50">
+<table class="w-full">
+<thead class="bg-slate-50 dark:bg-slate-900/50">
+<tr>
+<th class="px-4 py-3 text-left w-12">
+<input class="form-checkbox h-5 w-5 rounded border-slate-300 dark:border-slate-600 bg-transparent text-primary checked:bg-primary checked:border-primary focus:ring-primary/50 focus:ring-offset-0" type="checkbox"/>
+</th>
+<th class="px-4 py-3 text-left text-slate-600 dark:text-slate-400 text-sm font-medium leading-normal">Order ID</th>
+<th class="px-4 py-3 text-left text-slate-600 dark:text-slate-400 text-sm font-medium leading-normal">Cliente</th>
+<th class="px-4 py-3 text-left text-slate-600 dark:text-slate-400 text-sm font-medium leading-normal">Fecha</th>
+<th class="px-4 py-3 text-left text-slate-600 dark:text-slate-400 text-sm font-medium leading-normal">Total</th>
+<th class="px-4 py-3 text-left text-slate-600 dark:text-slate-400 text-sm font-medium leading-normal">Estado</th>
+<th class="px-4 py-3 text-left text-slate-600 dark:text-slate-400 text-sm font-medium leading-normal">Acciones</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50">
+<td class="h-[72px] px-4 py-2 w-12">
+<input class="form-checkbox h-5 w-5 rounded border-slate-300 dark:border-slate-600 bg-transparent text-primary checked:bg-primary checked:border-primary focus:ring-primary/50 focus:ring-offset-0" type="checkbox"/>
+</td>
+<td class="h-[72px] px-4 py-2 text-slate-800 dark:text-slate-200 text-sm font-semibold">#34567</td>
+<td class="h-[72px] px-4 py-2 text-slate-600 dark:text-slate-300 text-sm">Elena Rossi</td>
+<td class="h-[72px] px-4 py-2 text-slate-600 dark:text-slate-300 text-sm">2023-10-26</td>
+<td class="h-[72px] px-4 py-2 text-slate-600 dark:text-slate-300 text-sm">$112.50</td>
+<td class="h-[72px] px-4 py-2">
+<div class="flex items-center gap-2 text-sm font-medium text-delivered rounded-full bg-delivered/10 px-3 py-1 w-fit">
+<span class="h-2 w-2 rounded-full bg-delivered"></span>
+<span>Entregado</span>
+</div>
+</td>
+<td class="h-[72px] px-4 py-2 text-primary dark:text-white text-sm font-bold tracking-[-0.01em]"><a class="hover:underline" href="#">Ver Detalles</a></td>
+</tr>
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50">
+<td class="h-[72px] px-4 py-2 w-12">
+<input class="form-checkbox h-5 w-5 rounded border-slate-300 dark:border-slate-600 bg-transparent text-primary checked:bg-primary checked:border-primary focus:ring-primary/50 focus:ring-offset-0" type="checkbox"/>
+</td>
+<td class="h-[72px] px-4 py-2 text-slate-800 dark:text-slate-200 text-sm font-semibold">#34566</td>
+<td class="h-[72px] px-4 py-2 text-slate-600 dark:text-slate-300 text-sm">Marco Bianchi</td>
+<td class="h-[72px] px-4 py-2 text-slate-600 dark:text-slate-300 text-sm">2023-10-25</td>
+<td class="h-[72px] px-4 py-2 text-slate-600 dark:text-slate-300 text-sm">$85.00</td>
+<td class="h-[72px] px-4 py-2">
+<div class="flex items-center gap-2 text-sm font-medium text-shipped rounded-full bg-shipped/10 px-3 py-1 w-fit">
+<span class="h-2 w-2 rounded-full bg-shipped"></span>
+<span>Enviado</span>
+</div>
+</td>
+<td class="h-[72px] px-4 py-2 text-primary dark:text-white text-sm font-bold tracking-[-0.01em]"><a class="hover:underline" href="#">Ver Detalles</a></td>
+</tr>
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50">
+<td class="h-[72px] px-4 py-2 w-12">
+<input class="form-checkbox h-5 w-5 rounded border-slate-300 dark:border-slate-600 bg-transparent text-primary checked:bg-primary checked:border-primary focus:ring-primary/50 focus:ring-offset-0" type="checkbox"/>
+</td>
+<td class="h-[72px] px-4 py-2 text-slate-800 dark:text-slate-200 text-sm font-semibold">#34565</td>
+<td class="h-[72px] px-4 py-2 text-slate-600 dark:text-slate-300 text-sm">Giulia Conti</td>
+<td class="h-[72px] px-4 py-2 text-slate-600 dark:text-slate-300 text-sm">2023-10-25</td>
+<td class="h-[72px] px-4 py-2 text-slate-600 dark:text-slate-300 text-sm">$250.75</td>
+<td class="h-[72px] px-4 py-2">
+<div class="flex items-center gap-2 text-sm font-medium text-paid rounded-full bg-paid/10 px-3 py-1 w-fit">
+<span class="h-2 w-2 rounded-full bg-paid"></span>
+<span>Pagado</span>
+</div>
+</td>
+<td class="h-[72px] px-4 py-2 text-primary dark:text-white text-sm font-bold tracking-[-0.01em]"><a class="hover:underline" href="#">Ver Detalles</a></td>
+</tr>
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50">
+<td class="h-[72px] px-4 py-2 w-12">
+<input class="form-checkbox h-5 w-5 rounded border-slate-300 dark:border-slate-600 bg-transparent text-primary checked:bg-primary checked:border-primary focus:ring-primary/50 focus:ring-offset-0" type="checkbox"/>
+</td>
+<td class="h-[72px] px-4 py-2 text-slate-800 dark:text-slate-200 text-sm font-semibold">#34564</td>
+<td class="h-[72px] px-4 py-2 text-slate-600 dark:text-slate-300 text-sm">Luca Esposito</td>
+<td class="h-[72px] px-4 py-2 text-slate-600 dark:text-slate-300 text-sm">2023-10-24</td>
+<td class="h-[72px] px-4 py-2 text-slate-600 dark:text-slate-300 text-sm">$45.20</td>
+<td class="h-[72px] px-4 py-2">
+<div class="flex items-center gap-2 text-sm font-medium text-pending rounded-full bg-pending/10 px-3 py-1 w-fit">
+<span class="h-2 w-2 rounded-full bg-pending"></span>
+<span>Pendiente</span>
+</div>
+</td>
+<td class="h-[72px] px-4 py-2 text-primary dark:text-white text-sm font-bold tracking-[-0.01em]"><a class="hover:underline" href="#">Ver Detalles</a></td>
+</tr>
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50">
+<td class="h-[72px] px-4 py-2 w-12">
+<input class="form-checkbox h-5 w-5 rounded border-slate-300 dark:border-slate-600 bg-transparent text-primary checked:bg-primary checked:border-primary focus:ring-primary/50 focus:ring-offset-0" type="checkbox"/>
+</td>
+<td class="h-[72px] px-4 py-2 text-slate-800 dark:text-slate-200 text-sm font-semibold">#34562</td>
+<td class="h-[72px] px-4 py-2 text-slate-600 dark:text-slate-300 text-sm">Alessia Greco</td>
+<td class="h-[72px] px-4 py-2 text-slate-600 dark:text-slate-300 text-sm">2023-10-22</td>
+<td class="h-[72px] px-4 py-2 text-slate-600 dark:text-slate-300 text-sm">$315.00</td>
+<td class="h-[72px] px-4 py-2">
+<div class="flex items-center gap-2 text-sm font-medium text-cancelled rounded-full bg-cancelled/10 px-3 py-1 w-fit">
+<span class="h-2 w-2 rounded-full bg-cancelled"></span>
+<span>Cancelado</span>
+</div>
+</td>
+<td class="h-[72px] px-4 py-2 text-primary dark:text-white text-sm font-bold tracking-[-0.01em]"><a class="hover:underline" href="#">Ver Detalles</a></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Pagination -->
+<div class="flex items-center justify-between pt-4">
+<button class="flex items-center justify-center gap-2 h-9 px-3 text-sm font-medium text-slate-700 dark:text-slate-300 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-700 disabled:opacity-50 disabled:cursor-not-allowed">
+<span class="material-symbols-outlined text-base">chevron_left</span>
+<span>Anterior</span>
+</button>
+<div class="flex items-center gap-1">
+<button class="flex items-center justify-center h-9 w-9 text-sm font-medium text-primary dark:text-white bg-primary/20 dark:bg-primary/30 rounded-lg">1</button>
+<button class="flex items-center justify-center h-9 w-9 text-sm font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg">2</button>
+<button class="flex items-center justify-center h-9 w-9 text-sm font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg">3</button>
+<span class="text-slate-500">...</span>
+<button class="flex items-center justify-center h-9 w-9 text-sm font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg">8</button>
+</div>
+<button class="flex items-center justify-center gap-2 h-9 px-3 text-sm font-medium text-slate-700 dark:text-slate-300 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-700 disabled:opacity-50 disabled:cursor-not-allowed">
+<span>Siguiente</span>
+<span class="material-symbols-outlined text-base">chevron_right</span>
+</button>
+</div>
+</div>
+</main>
+</div>
+</div>
+</body></html>

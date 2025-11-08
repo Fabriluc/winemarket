@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+
+<html lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Vino Supremo - Proceso de Compra</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+<script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#8B0000",
+              "background-light": "#f8f6f6",
+              "background-dark": "#211112",
+              "charcoal": "#333333",
+              "warm-gray": "#F5F5F5",
+              "gold-accent": "#C3B091",
+            },
+            fontFamily: {
+              "display": ["Work Sans", "sans-serif"]
+            },
+            borderRadius: {
+              "DEFAULT": "0.25rem",
+              "lg": "0.5rem",
+              "xl": "0.75rem",
+              "full": "9999px"
+            },
+          },
+        },
+      }
+    </script>
+</head>
+<body class="font-display bg-background-light dark:bg-background-dark text-charcoal dark:text-background-light">
+<div class="relative flex h-auto min-h-screen w-full flex-col group/design-root overflow-x-hidden">
+<header class="w-full bg-background-light dark:bg-background-dark border-b border-warm-gray dark:border-charcoal/30 px-6 md:px-10 lg:px-20">
+<div class="flex items-center justify-between mx-auto max-w-7xl py-3">
+<div class="flex items-center gap-4">
+<div class="size-6 text-primary">
+<svg fill="none" viewbox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+<path clip-rule="evenodd" d="M12.0799 24L4 19.2479L9.95537 8.75216L18.04 13.4961L18.0446 4H29.9554L29.96 13.4961L38.0446 8.75216L44 19.2479L35.92 24L44 28.7521L38.0446 39.2479L29.96 34.5039L29.9554 44H18.0446L18.04 34.5039L9.95537 39.2479L4 28.7521L12.0799 24Z" fill="currentColor" fill-rule="evenodd"></path>
+</svg>
+</div>
+<h2 class="text-xl font-bold tracking-tight">Vino Supremo</h2>
+</div>
+<div class="hidden md:flex items-center gap-8">
+<a class="text-sm font-medium hover:text-primary transition-colors" href="#">Vinos</a>
+<a class="text-sm font-medium hover:text-primary transition-colors" href="#">Bodegas</a>
+<a class="text-sm font-medium hover:text-primary transition-colors" href="#">Accesorios</a>
+<a class="text-sm font-medium hover:text-primary transition-colors" href="#">Nosotros</a>
+</div>
+<div class="flex items-center gap-2">
+<button class="flex items-center justify-center rounded-lg h-10 w-10 bg-warm-gray dark:bg-charcoal/50 hover:bg-primary/10 dark:hover:bg-primary/30 transition-colors">
+<span class="material-symbols-outlined text-xl">search</span>
+</button>
+<button class="flex items-center justify-center rounded-lg h-10 w-10 bg-warm-gray dark:bg-charcoal/50 hover:bg-primary/10 dark:hover:bg-primary/30 transition-colors">
+<span class="material-symbols-outlined text-xl">shopping_bag</span>
+</button>
+<button class="flex items-center justify-center rounded-lg h-10 w-10 bg-warm-gray dark:bg-charcoal/50 hover:bg-primary/10 dark:hover:bg-primary/30 transition-colors">
+<span class="material-symbols-outlined text-xl">person</span>
+</button>
+</div>
+</div>
+</header>
+<main class="w-full max-w-7xl mx-auto px-6 md:px-10 lg:px-20 py-8">
+<div class="flex flex-wrap gap-2 mb-4">
+<a class="text-charcoal/60 dark:text-background-light/60 text-sm font-medium hover:text-primary" href="#">Inicio</a>
+<span class="text-charcoal/60 dark:text-background-light/60 text-sm font-medium">/</span>
+<a class="text-charcoal/60 dark:text-background-light/60 text-sm font-medium hover:text-primary" href="#">Carrito</a>
+<span class="text-charcoal/60 dark:text-background-light/60 text-sm font-medium">/</span>
+<span class="text-charcoal dark:text-background-light text-sm font-medium">Checkout</span>
+</div>
+<div class="flex flex-wrap justify-between items-center gap-3 mb-6">
+<h1 class="text-4xl font-black tracking-tighter">Proceso de Compra</h1>
+</div>
+<div class="flex gap-3 overflow-x-auto pb-4 mb-8">
+<div class="flex h-10 shrink-0 items-center justify-center gap-x-2 rounded-lg bg-primary pl-4 pr-4">
+<p class="text-white text-sm font-bold leading-normal">1. Cliente</p>
+</div>
+<div class="flex h-10 shrink-0 items-center justify-center gap-x-2 rounded-lg bg-warm-gray dark:bg-charcoal/50 pl-4 pr-4">
+<p class="text-sm font-medium leading-normal">2. Dirección</p>
+</div>
+<div class="flex h-10 shrink-0 items-center justify-center gap-x-2 rounded-lg bg-warm-gray dark:bg-charcoal/50 pl-4 pr-4">
+<p class="text-sm font-medium leading-normal">3. Envío</p>
+</div>
+<div class="flex h-10 shrink-0 items-center justify-center gap-x-2 rounded-lg bg-warm-gray dark:bg-charcoal/50 pl-4 pr-4">
+<p class="text-sm font-medium leading-normal">4. Pago</p>
+</div>
+<div class="flex h-10 shrink-0 items-center justify-center gap-x-2 rounded-lg bg-warm-gray dark:bg-charcoal/50 pl-4 pr-4">
+<p class="text-sm font-medium leading-normal">5. Confirmación</p>
+</div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-12">
+<div class="lg:col-span-2">
+<div class="flex justify-between items-baseline border-b border-warm-gray dark:border-charcoal/30 pb-3 mb-6">
+<h2 class="text-[22px] font-bold leading-tight tracking-tight">Paso 1: Datos del Cliente</h2>
+<p class="text-sm">¿Ya tienes una cuenta? <a class="font-bold text-primary hover:underline" href="#">Inicia sesión</a></p>
+</div>
+<form class="space-y-6">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div>
+<label class="block text-sm font-medium mb-1.5" for="full-name">Nombre Completo</label>
+<input class="w-full rounded-lg border-warm-gray dark:border-charcoal/50 bg-background-light dark:bg-background-dark focus:ring-primary focus:border-primary" id="full-name" name="full-name" placeholder="Juan Pérez" type="text"/>
+</div>
+<div>
+<label class="block text-sm font-medium mb-1.5" for="dni">DNI/CUIT</label>
+<input class="w-full rounded-lg border-warm-gray dark:border-charcoal/50 bg-background-light dark:bg-background-dark focus:ring-primary focus:border-primary" id="dni" name="dni" placeholder="20-12345678-9" type="text"/>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div>
+<label class="block text-sm font-medium mb-1.5" for="email">Correo Electrónico</label>
+<input class="w-full rounded-lg border-warm-gray dark:border-charcoal/50 bg-background-light dark:bg-background-dark focus:ring-primary focus:border-primary" id="email" name="email" placeholder="juan.perez@email.com" type="email"/>
+</div>
+<div>
+<label class="block text-sm font-medium mb-1.5" for="phone">Teléfono</label>
+<input class="w-full rounded-lg border-warm-gray dark:border-charcoal/50 bg-background-light dark:bg-background-dark focus:ring-primary focus:border-primary" id="phone" name="phone" placeholder="11 2345 6789" type="tel"/>
+</div>
+</div>
+<div class="flex items-center pt-4">
+<input class="h-4 w-4 rounded border-gray-300 text-primary focus:ring-primary" id="create-account" name="create-account" type="checkbox"/>
+<label class="ml-3 block text-sm" for="create-account">Crear una cuenta para futuras compras</label>
+</div>
+<div class="flex justify-between items-center pt-8">
+<a class="text-sm font-medium text-charcoal/80 dark:text-background-light/80 hover:text-primary transition-colors" href="#">← Volver al carrito</a>
+<button class="bg-primary text-white font-bold py-3 px-8 rounded-lg hover:bg-primary/90 transition-colors" type="submit">Continuar a Dirección</button>
+</div>
+</form>
+</div>
+<aside class="lg:col-span-1">
+<div class="bg-warm-gray dark:bg-charcoal/50 rounded-xl p-6 sticky top-8">
+<h3 class="text-lg font-bold mb-4">Resumen de la orden</h3>
+<div class="space-y-4">
+<div class="flex items-center gap-4">
+<img class="w-16 h-20 object-cover rounded-md bg-white" data-alt="Botella de vino tinto Malbec" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAfUN52MSRmcXBiMma2O2MPgD_vfD4d0agn7AIgJnBOpEeL3Itw5wlxXoPrca14rWDa3E6YD7JpwV8Ad6i2JtVW7ElBI-iwnW-oRygPTr0xFsX2vEuRrN1mz6qXJt1R1gDx0dpSoyCSXx-kHY0K57_WO46iLh9oULCif3CnfNj_p0iyl1WZHe5tBwYwTUboiEqcqXr5vjjJKHFUrHqjWnzXg14Sgf4da1bRFdjHFn8BCMHUVJlCdrWCwFfhcB1g7iO2D2RDOj0-tS3d"/>
+<div class="flex-grow">
+<p class="font-semibold text-sm">Malbec Reserva 2021</p>
+<p class="text-xs text-charcoal/70 dark:text-background-light/70">Bodega Trivento</p>
+<p class="text-xs">Cant: 2</p>
+</div>
+<p class="font-bold text-sm">$30.000</p>
+</div>
+<div class="flex items-center gap-4">
+<img class="w-16 h-20 object-cover rounded-md bg-white" data-alt="Botella de vino blanco Chardonnay" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBvXoVK692IMd4AoBb6UjxCayPS4XAFlZbxIJfPTpR91zAHQuFgx5A06V91Udlm-gaQKz0RHwoQk8qLB83wkIICuzZeqVOVtv0bRlKBvtSAForhGhqq09MDsbsu8s4AwsyImBe52kaswG3fEZl0VPm7vaqYtLiJDv8x2a-DESsks0RSQs6wzqIjLvkQiUg8F3UtkMmfJ0DeDNivJgiJ_l3uqVxn8SE1QjUXf689bbvXBMY6cO8QYIhhiz9PHcDvEc8p6-vZ6tuLV7Bm"/>
+<div class="flex-grow">
+<p class="font-semibold text-sm">Chardonnay Clásico</p>
+<p class="text-xs text-charcoal/70 dark:text-background-light/70">Bodega Catena Zapata</p>
+<p class="text-xs">Cant: 1</p>
+</div>
+<p class="font-bold text-sm">$12.500</p>
+</div>
+</div>
+<div class="border-t border-charcoal/20 dark:border-background-light/20 my-5"></div>
+<div class="space-y-2 text-sm">
+<div class="flex justify-between">
+<span>Subtotal</span>
+<span>$42.500</span>
+</div>
+<div class="flex justify-between">
+<span>Envío</span>
+<span class="text-charcoal/70 dark:text-background-light/70">A calcular</span>
+</div>
+</div>
+<div class="border-t border-charcoal/20 dark:border-background-light/20 my-5"></div>
+<div class="flex justify-between font-bold text-lg">
+<span>Total</span>
+<span>$42.500</span>
+</div>
+</div>
+</aside>
+</div>
+</main>
+</div>
+</body></html>

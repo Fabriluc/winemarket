@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>WineStore - E-commerce de Vinos</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#800020", // Burgundy
+                        "background-light": "#F8F8F8",
+                        "background-dark": "#121212",
+                    },
+                    fontFamily: {
+                        "display": ["Work Sans", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings:
+                'FILL' 0,
+                'wght' 400,
+                'GRAD' 0,
+                'opsz' 24
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display">
+<div class="relative flex h-auto min-h-screen w-full flex-col overflow-x-hidden group/design-root">
+<div class="layout-container flex h-full grow flex-col">
+<header class="sticky top-0 z-50 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-sm border-b border-gray-200 dark:border-white/10 px-4 sm:px-6 lg:px-8">
+<div class="max-w-7xl mx-auto flex items-center justify-between h-16">
+<div class="flex items-center gap-8">
+<div class="flex items-center gap-2 text-gray-800 dark:text-white">
+<span class="material-symbols-outlined text-primary">wine_bar</span>
+<h2 class="text-xl font-bold">WineStore</h2>
+</div>
+<nav class="hidden md:flex items-center gap-6">
+<a class="text-sm font-medium text-gray-700 dark:text-gray-300 hover:text-primary dark:hover:text-primary transition-colors" href="#">Vinos</a>
+<a class="text-sm font-medium text-gray-700 dark:text-gray-300 hover:text-primary dark:hover:text-primary transition-colors" href="#">Bodegas</a>
+<a class="text-sm font-medium text-gray-700 dark:text-gray-300 hover:text-primary dark:hover:text-primary transition-colors" href="#">Accesorios</a>
+<a class="text-sm font-medium text-gray-700 dark:text-gray-300 hover:text-primary dark:hover:text-primary transition-colors" href="#">Nosotros</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<label class="hidden sm:flex flex-col relative">
+<div class="flex w-full items-stretch rounded-lg h-10">
+<span class="material-symbols-outlined text-gray-400 dark:text-gray-500 absolute left-3 top-1/2 -translate-y-1/2">search</span>
+<input class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-gray-800 dark:text-gray-200 focus:outline-0 focus:ring-2 focus:ring-primary/50 border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800/50 h-full placeholder:text-gray-400 dark:placeholder:text-gray-500 pl-10 pr-4 text-sm font-normal" placeholder="Buscar vino..." value=""/>
+</div>
+</label>
+<div class="flex gap-2">
+<button class="flex cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 w-10 bg-transparent text-gray-600 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-white/10 transition-colors">
+<span class="material-symbols-outlined">shopping_cart</span>
+</button>
+<button class="flex cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 w-10 bg-transparent text-gray-600 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-white/10 transition-colors">
+<span class="material-symbols-outlined">person</span>
+</button>
+</div>
+</div>
+</div>
+</header>
+<main class="flex-1">
+<!-- Hero Banner Section -->
+<section class="w-full py-12 md:py-20 lg:py-24">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="flex overflow-x-auto [-ms-scrollbar-style:none] [scrollbar-width:none] [&amp;::-webkit-scrollbar]:hidden snap-x snap-mandatory">
+<div class="flex items-stretch p-4 gap-6 flex-nowrap">
+<div class="flex-none w-[calc(100vw-5rem)] md:w-auto md:min-w-96 snap-center flex h-full flex-1 flex-col gap-4 rounded-xl bg-gray-100 dark:bg-gray-800/50 shadow-sm p-6">
+<div class="w-full bg-center bg-no-repeat aspect-video bg-cover rounded-lg" data-alt="Red wine being poured into a glass" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDic5lllUDo7NvLn7XEETtJKvhq3MAyYDLiCA8pMHj9WtPSyexWRi25zVF7cUYK0BxTJrM39Kvs3eJ1jzNDJXPk7xA7OB2mR5g9ETCWdpeANlRix-GmmVH1J-u0XmmfTM8lrNEfha4I2-Fj-Lvx0W9w65ReceTjPfMnBUR5EkWb128yjkUYuRnebQx3zDm3HEbFpuLsS8iFjS5kSxMG-cXOymiqe-lLf8fwUGHHDi1Pkq9SLVKVaYIcnhiUyBa1l26mQeYrqeM_IS_Y");'></div>
+<div class="flex flex-col flex-1 justify-between gap-4">
+<div>
+<p class="text-lg font-bold text-gray-900 dark:text-white">Novedades de la Temporada</p>
+<p class="text-gray-600 dark:text-gray-400 text-sm font-normal">Explora las últimas adiciones a nuestra colección.</p>
+</div>
+<button class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-primary text-white text-sm font-bold tracking-wide hover:bg-primary/90 transition-colors">
+<span>Comprar ahora</span>
+</button>
+</div>
+</div>
+<div class="flex-none w-[calc(100vw-5rem)] md:w-auto md:min-w-96 snap-center flex h-full flex-1 flex-col gap-4 rounded-xl bg-gray-100 dark:bg-gray-800/50 shadow-sm p-6">
+<div class="w-full bg-center bg-no-repeat aspect-video bg-cover rounded-lg" data-alt="Bottles of award-winning wine on display" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCptEVSl95-Tg5v2LJu3v2kFlUwHlDVQKDiOWMic081np1xOGULEFDkRZb0qrRdiJMncHtcGgFwik4Qg90dydBR_seDu1r_jY87nnEOp98xZkWHW0i4qJ-7L1MTl64n8y8O5SoWKqR-IF1mpOCKIJexNoUbFxN5j96exgUFxY-ZeY-PPTfwp6pfoX8GX1aVdDvfHoJW1MImp3_LDZ68L0igL8XSgpmRWIfGvdcUoYVSRAGJJGugQ4aOn27VWw-1inBIFOmnH81XdV58");'></div>
+<div class="flex flex-col flex-1 justify-between gap-4">
+<div>
+<p class="text-lg font-bold text-gray-900 dark:text-white">Vinos Premiados: 25% OFF</p>
+<p class="text-gray-600 dark:text-gray-400 text-sm font-normal">Una lista curada de nuestras botellas más aclamadas, ahora en oferta.</p>
+</div>
+<button class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-primary text-white text-sm font-bold tracking-wide hover:bg-primary/90 transition-colors">
+<span>Comprar ahora</span>
+</button>
+</div>
+</div>
+<div class="flex-none w-[calc(100vw-5rem)] md:w-auto md:min-w-96 snap-center flex h-full flex-1 flex-col gap-4 rounded-xl bg-gray-100 dark:bg-gray-800/50 shadow-sm p-6">
+<div class="w-full bg-center bg-no-repeat aspect-video bg-cover rounded-lg" data-alt="Malbec grapes on a vine in a vineyard" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuB8n5WHSWTy7kghBvfWxePjTTfQ2VnpbyKCSQI4fWLVmyhcZlNP2E17YncAdwNTHsPpO05np6tjhhmgcXec7wLHKoFYk0iG4NhpY7fzZSQ33NUTBkeIWGH2e-C8mnlLvaOBO8sEyUjQJRklsojharImioXLD5IVpHA0xpU6UxLA9t7BrnZz22qr8PzfiZf820fsyCa6hABku_Of5dNhNg06wd87WT7l1-qcaj18NKwK3THdmui3Tb5xUcUDGigVkoP3eFNVrsiAn4oz");'></div>
+<div class="flex flex-col flex-1 justify-between gap-4">
+<div>
+<p class="text-lg font-bold text-gray-900 dark:text-white">Descubre Nuestra Selección de Malbec</p>
+<p class="text-gray-600 dark:text-gray-400 text-sm font-normal">Elegidos por expertos para una experiencia única.</p>
+</div>
+<button class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-primary text-white text-sm font-bold tracking-wide hover:bg-primary/90 transition-colors">
+<span>Comprar ahora</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Categories Section -->
+<section class="w-full py-12 md:py-20 lg:py-24">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<h2 class="text-3xl font-bold text-gray-900 dark:text-white pb-6">Explora por Categoría</h2>
+<div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+<div class="group relative bg-cover bg-center flex flex-col gap-3 rounded-xl justify-end p-4 aspect-[3/4] overflow-hidden" data-alt="Close-up of a glass of red wine" style='background-image: linear-gradient(0deg, rgba(0, 0, 0, 0.6) 0%, rgba(0, 0, 0, 0) 60%), url("https://lh3.googleusercontent.com/aida-public/AB6AXuDJnfH5KsJbDXSIp7G2Jqe0870DeY1_ItbUmGN4gPx5UidXpw4zq0kdbpGXSmtpBL67GfgIlohH3_pRN29VmiAX6Nh5pA7rg5hEwJEzDbJ40v0NG-8dVdEyGJd1AUS0Jxj6nep4-x0UrPEAYgpPmpCZ529CnrfPqg25uHT90v4eX3OLsesbu3RiZbexPidBGO5f2gtn3WGrWFjbOVytLq9u--r-JZV9zodP7_tp4k62EGWlF2uGTgeiNGqQueyKhdQXcRHbLdnqLVtO");'>
+<p class="text-white text-lg font-bold leading-tight z-10">Tintos</p>
+</div>
+<div class="group relative bg-cover bg-center flex flex-col gap-3 rounded-xl justify-end p-4 aspect-[3/4] overflow-hidden" data-alt="A glass of white wine on a table outdoors" style='background-image: linear-gradient(0deg, rgba(0, 0, 0, 0.6) 0%, rgba(0, 0, 0, 0) 60%), url("https://lh3.googleusercontent.com/aida-public/AB6AXuAKpRXwVwpo9PL6v9Az7P8Mci5NYQ3Jx82THLVuVmvm8LFKe_0leApXmQXIuIkdf0VdpeH1gpLBzRC0p5AQWUEraPTaV91Dp2TX1GqZFTjoNCzBB5wc77QKC-7cCAV88_wLIlregicqWDyx4jLSZvL2D2Rb-M0nK8hTt-w1tbE_qFeLzbOn2wdeetHkeAesq8yeehVkI9UlmqBNYKEs1fLZ-PojE-mL90BPf-cPql7p25PRY2HM_opir2g-mN4vVBBnRjW3LRurbhAA");'>
+<p class="text-white text-lg font-bold leading-tight z-10">Blancos</p>
+</div>
+<div class="group relative bg-cover bg-center flex flex-col gap-3 rounded-xl justify-end p-4 aspect-[3/4] overflow-hidden" data-alt="A glass of rosé wine with a scenic background" style='background-image: linear-gradient(0deg, rgba(0, 0, 0, 0.6) 0%, rgba(0, 0, 0, 0) 60%), url("https://lh3.googleusercontent.com/aida-public/AB6AXuD1HAQFS3d9MPPVsdiEkfYg3SnBNUgqhQeniZZeuYzYVUFNpLzvvKcnL8TSOgZz37wCPLQnQjbwHGkD2VwSc7iFcwWKijPnS37vudZVmWXO9WEDiSurP2Xig3siPzO8QkdeX2ZWaK80Sz2eeoE0nc3zgq6UdtP8fsx73x72esuatWgi-kD58-2jBUQQ_3gha1Pm3s179-N3o6BN3XPN9WJPKKik_lWy4hMDxgB8cvB6q4zIEParK6QRfOx9EgJInQ4SQvF90TkhLAl2");'>
+<p class="text-white text-lg font-bold leading-tight z-10">Rosados</p>
+</div>
+<div class="group relative bg-cover bg-center flex flex-col gap-3 rounded-xl justify-end p-4 aspect-[3/4] overflow-hidden" data-alt="Champagne flutes with sparkling wine" style='background-image: linear-gradient(0deg, rgba(0, 0, 0, 0.6) 0%, rgba(0, 0, 0, 0) 60%), url("https://lh3.googleusercontent.com/aida-public/AB6AXuCN0-fm-EpPfFRVHXAncUAZU9bBxDa2QDMV-0Na86ZilmE9XZ4L4iCvJnbLC_f2hvOHXv05L8Wphc5xyxavb_IG5oOPYoC9AV845KaB-wfANXi2w1oZkoNDS_CpcBgRKBY5truTEX5BrpOyHbjIs5o-CUTiEay9_IDS0KAjrXnccJ2NXaeREHUKD7ugR7KhMpY8f5H3ePCiu1xDATG3FtyvnJtp3Tjl4CAcqWDYarXCS4YzF8YcEmQ35ocLu3-ZPXrT6rhxLcEEPLM-");'>
+<p class="text-white text-lg font-bold leading-tight z-10">Espumantes</p>
+</div>
+<div class="group relative bg-cover bg-center flex flex-col gap-3 rounded-xl justify-end p-4 aspect-[3/4] overflow-hidden" data-alt="A unique, artisanal wine bottle" style='background-image: linear-gradient(0deg, rgba(0, 0, 0, 0.6) 0%, rgba(0, 0, 0, 0) 60%), url("https://lh3.googleusercontent.com/aida-public/AB6AXuB-84ojUI2-R-b02EUYGRwLtyAFvDBWjRdtYFo97C6ZByAPoWFuuTHa52gk2f0Xw75BqqDdwdAg6qVhqYczMjd8iJoN3YADP3Vrs_rv44biwgeEQU6MI0mMbm01nXScMny7AzFpbJNI_Wk8tcNviD8pboPeSf06NML0ZuAowwe1JY3BcSVJcpf20r5znvBtyDDH8J3ydF3MzFPMvcKeqz1ZuK34q7ayup3Zb2AnSipSPEIQ2hPIlmHL2Afd21THXg9JI8Me0GL1Kd5f");'>
+<p class="text-white text-lg font-bold leading-tight z-10">Vinos de Autor</p>
+</div>
+<div class="group relative bg-cover bg-center flex flex-col gap-3 rounded-xl justify-end p-4 aspect-[3/4] overflow-hidden" data-alt="Wine bottles with sale tags" style='background-image: linear-gradient(0deg, rgba(0, 0, 0, 0.6) 0%, rgba(0, 0, 0, 0) 60%), url("https://lh3.googleusercontent.com/aida-public/AB6AXuBJsM69T7zbGcOaN9UUYjR7mXqIKnmjXyytzwQxGkdcBJaWIrEt5XvMzW4UOWcsiWXIMc8LIOlfvUSKiaeSS7We4zDsxDKNBQ4V9cRvNAze3UA57VmBHjWM3nCorS3PBZmPuNOn9wtoT7kIWtwauWjvTL-Xrba6eRpemWgcHw38-DKPZe5AKEHWtdglQ88Sd7fkrQmkH4yoZbAA3gd3qKHOSLanCawk_nimb8CcdqnIkLoEAbP_EK681kF3jOlb_CuvNRYUd29QG_oH");'>
+<p class="text-white text-lg font-bold leading-tight z-10">Ofertas</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Best Sellers Section -->
+<section class="w-full py-12 md:py-20 lg:py-24">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<h2 class="text-3xl font-bold text-gray-900 dark:text-white pb-6">Los Más Vendidos</h2>
+<div class="flex overflow-x-auto [-ms-scrollbar-style:none] [scrollbar-width:none] [&amp;::-webkit-scrollbar]:hidden">
+<div class="flex items-stretch p-2 gap-6">
+<!-- Product Card 1 -->
+<div class="flex-none w-64 group">
+<div class="flex flex-col gap-2">
+<div class="relative overflow-hidden rounded-xl bg-gray-200 dark:bg-gray-800">
+<img class="aspect-[3/4] w-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="Bottle of Catena Zapata Malbec" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBaYtpBL49jZ5xv3ekp4kWe8HifYWnMYm10uWDsXlNW3hvFUJ2cPAEbzFWDyOaptXKtTKPtmo7EfhSaf3chivvlW_RmFNoDD5QLluQv1FVNas6nUVgdU5AhOnCIFxvJatBZ0ghs-zp4hueztnGpOoRmWEmxY5nzVIeJRYqsuWA7_Du1znBvsarzDXnyQYenLoC3SJvKaZGRedfabnE_NZ66a9hy6UsTSHYPrfUeHAySLIhtYk2RcUStkpsv5QrZjUXTBZYj-edzPxcy"/>
+</div>
+<div class="flex flex-col gap-1">
+<h3 class="font-semibold text-gray-800 dark:text-gray-200">Catena Zapata</h3>
+<p class="text-sm text-gray-500 dark:text-gray-400">Malbec Argentino, 2021</p>
+<p class="font-bold text-gray-900 dark:text-white">$35.00</p>
+</div>
+<button class="w-full flex cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-primary/20 dark:bg-primary/30 text-primary text-sm font-bold tracking-wide hover:bg-primary/30 dark:hover:bg-primary/40 transition-colors">
+<span>Añadir al carrito</span>
+</button>
+</div>
+</div>
+<!-- Product Card 2 -->
+<div class="flex-none w-64 group">
+<div class="flex flex-col gap-2">
+<div class="relative overflow-hidden rounded-xl bg-gray-200 dark:bg-gray-800">
+<img class="aspect-[3/4] w-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="Bottle of Cloudy Bay Sauvignon Blanc" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDF9Ldfjnb5ZmOwc4HGmA2Yu5KLXgGlblkNs-pOjASsX0KVzBHVzt3J20uIs5e-fxeRfzfjpzPP2dDd-Hn380MOXoHfw_2kP9fa-bb66I55jBHDww8SBNtnveTGlYCk0bJZMrvpznLa8dqerKy86NY0J7oiLBcF2pVFrPstpBlyhw2XuspVIaSR5H5MGJq6yLaN0JAzwxq45hANym5V-W0DFe0ia0oT_dnn28__GeQPlrf2-eZXoAtG_u7ubYdwj_Kz3Z3KVjFwosCc"/>
+</div>
+<div class="flex flex-col gap-1">
+<h3 class="font-semibold text-gray-800 dark:text-gray-200">Cloudy Bay</h3>
+<p class="text-sm text-gray-500 dark:text-gray-400">Sauvignon Blanc, 2022</p>
+<p class="font-bold text-gray-900 dark:text-white">$28.50</p>
+</div>
+<button class="w-full flex cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-primary/20 dark:bg-primary/30 text-primary text-sm font-bold tracking-wide hover:bg-primary/30 dark:hover:bg-primary/40 transition-colors">
+<span>Añadir al carrito</span>
+</button>
+</div>
+</div>
+<!-- Product Card 3 -->
+<div class="flex-none w-64 group">
+<div class="flex flex-col gap-2">
+<div class="relative overflow-hidden rounded-xl bg-gray-200 dark:bg-gray-800">
+<img class="aspect-[3/4] w-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="Bottle of Whispering Angel Rosé" src="https://lh3.googleusercontent.com/aida-public/AB6AXuASaPUZFJVQ8r6cXqOn51mGtLaLI72duDqtalR21txXAEJvtGi2HyIia8-F6ASXt_KDT5hd_NNZf8raU0vB2_zYlA1ddpWPi5Wsysu1TwE3P0k7jkoVutgm2tQgxn0EwNmpyVBB_82nAw2HtSkRKxJoL9RAXRRPE81iMR3R3iBgM_mEb681Z0BshG_cPREMrWUSR8hvXgwIwz_RfTG92UHTn1Xsb5VqvG4aFxRlxUQSOttNmsiiibCC-qbnPTSpzy_t-MyUwdXzYdh7"/>
+</div>
+<div class="flex flex-col gap-1">
+<h3 class="font-semibold text-gray-800 dark:text-gray-200">Whispering Angel</h3>
+<p class="text-sm text-gray-500 dark:text-gray-400">Rosé, 2022</p>
+<p class="font-bold text-gray-900 dark:text-white">$22.00</p>
+</div>
+<button class="w-full flex cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-primary/20 dark:bg-primary/30 text-primary text-sm font-bold tracking-wide hover:bg-primary/30 dark:hover:bg-primary/40 transition-colors">
+<span>Añadir al carrito</span>
+</button>
+</div>
+</div>
+<!-- Product Card 4 -->
+<div class="flex-none w-64 group">
+<div class="flex flex-col gap-2">
+<div class="relative overflow-hidden rounded-xl bg-gray-200 dark:bg-gray-800">
+<img class="aspect-[3/4] w-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="Bottle of Veuve Clicquot Champagne" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAsd3K-EQuJdKs5LqPcI9Owdcfm2n_2aP-SnDO7FF99UP3Xv63KKPGmQyl03rN3cNFvhAe1NOiWcJs9Ub99NyzfSE_OUAG0Ri-DlMFS1tntfJmWTwR2Pv-HumO7jK9AeSKKcyD70SlvZnLTeLJQeSGPnYbReegFMZe3gxtMNz6ELv8ZwbXOnpECtOaZdV1NDmqO6ybnqdPFYCsAaZ365qf5B7OgGI-F8a1A9vB7UcKfQCVzB3wP5vtAzj55fOuGyxfiIxUjcBz2RX2Z"/>
+</div>
+<div class="flex flex-col gap-1">
+<h3 class="font-semibold text-gray-800 dark:text-gray-200">Veuve Clicquot</h3>
+<p class="text-sm text-gray-500 dark:text-gray-400">Brut Champagne</p>
+<p class="font-bold text-gray-900 dark:text-white">$55.00</p>
+</div>
+<button class="w-full flex cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-primary/20 dark:bg-primary/30 text-primary text-sm font-bold tracking-wide hover:bg-primary/30 dark:hover:bg-primary/40 transition-colors">
+<span>Añadir al carrito</span>
+</button>
+</div>
+</div>
+<!-- Product Card 5 -->
+<div class="flex-none w-64 group">
+<div class="flex flex-col gap-2">
+<div class="relative overflow-hidden rounded-xl bg-gray-200 dark:bg-gray-800">
+<img class="aspect-[3/4] w-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="Bottle of The Prisoner Red Blend" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAsOX39XDrQogh2GrwZLkGU9b7shwzjvng26LHund5361b0JYPMlbP1SlHSYt21MAzT2hQQCV202cz_11vK7fAWlpRjrfMGqg3Ifh0tZ2VlHGwkGmed7TOaO0AIACWRymF2ZRTMjZSNWHE10LVvNlJRoYB-uHg3EYnPcNx4qyDR3CpbfJ9CdiTjJs4rl-GZJkQ51cr2oX2g2ArXhgmHPw27hQsApxyPc-GmWlYnK4VRAl972rNkXkjuOe62EkckI_9WX3uyfZKw2uIH"/>
+</div>
+<div class="flex flex-col gap-1">
+<h3 class="font-semibold text-gray-800 dark:text-gray-200">The Prisoner</h3>
+<p class="text-sm text-gray-500 dark:text-gray-400">Red Blend, 2021</p>
+<p class="font-bold text-gray-900 dark:text-white">$47.00</p>
+</div>
+<button class="w-full flex cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-primary/20 dark:bg-primary/30 text-primary text-sm font-bold tracking-wide hover:bg-primary/30 dark:hover:bg-primary/40 transition-colors">
+<span>Añadir al carrito</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- CTA Section -->
+<section class="w-full py-12 md:py-20 lg:py-24">
+<div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="bg-gray-100 dark:bg-gray-800/50 rounded-xl p-8 md:p-12 text-center">
+<h2 class="text-3xl font-bold text-gray-900 dark:text-white">Una botella para cada ocasión</h2>
+<p class="mt-2 text-lg text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">Desde celebraciones especiales hasta una cena tranquila en casa, encuentra el vino perfecto en nuestra diversa colección.</p>
+<button class="mt-6 flex min-w-[84px] max-w-sm cursor-pointer items-center justify-center overflow-hidden rounded-lg h-12 px-8 bg-primary text-white text-base font-bold tracking-wide hover:bg-primary/90 transition-colors mx-auto">
+<span>Explorar Todo el Catálogo</span>
+</button>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full bg-gray-100 dark:bg-gray-900/50 border-t border-gray-200 dark:border-white/10 mt-20">
+<div class="max-w-7xl mx-auto py-12 px-4 sm:px-6 lg:px-8">
+<div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+<div>
+<h3 class="text-sm font-semibold text-gray-500 dark:text-gray-400 tracking-wider uppercase">Ayuda</h3>
+<ul class="mt-4 space-y-2">
+<li><a class="text-base text-gray-600 dark:text-gray-300 hover:text-primary dark:hover:text-primary" href="#">Contacto</a></li>
+<li><a class="text-base text-gray-600 dark:text-gray-300 hover:text-primary dark:hover:text-primary" href="#">Envíos</a></li>
+<li><a class="text-base text-gray-600 dark:text-gray-300 hover:text-primary dark:hover:text-primary" href="#">Devoluciones</a></li>
+</ul>
+</div>
+<div>
+<h3 class="text-sm font-semibold text-gray-500 dark:text-gray-400 tracking-wider uppercase">Empresa</h3>
+<ul class="mt-4 space-y-2">
+<li><a class="text-base text-gray-600 dark:text-gray-300 hover:text-primary dark:hover:text-primary" href="#">Nosotros</a></li>
+<li><a class="text-base text-gray-600 dark:text-gray-300 hover:text-primary dark:hover:text-primary" href="#">Prensa</a></li>
+<li><a class="text-base text-gray-600 dark:text-gray-300 hover:text-primary dark:hover:text-primary" href="#">Carreras</a></li>
+</ul>
+</div>
+<div>
+<h3 class="text-sm font-semibold text-gray-500 dark:text-gray-400 tracking-wider uppercase">Legal</h3>
+<ul class="mt-4 space-y-2">
+<li><a class="text-base text-gray-600 dark:text-gray-300 hover:text-primary dark:hover:text-primary" href="#">Términos y Condiciones</a></li>
+<li><a class="text-base text-gray-600 dark:text-gray-300 hover:text-primary dark:hover:text-primary" href="#">Política de Privacidad</a></li>
+</ul>
+</div>
+<div>
+<h3 class="text-sm font-semibold text-gray-500 dark:text-gray-400 tracking-wider uppercase">Síguenos</h3>
+<div class="flex mt-4 space-x-6">
+<a class="text-gray-400 hover:text-gray-500 dark:hover:text-gray-300" href="#">
+<span class="sr-only">Facebook</span>
+<svg aria-hidden="true" class="h-6 w-6" fill="currentColor" viewbox="0 0 24 24"><path clip-rule="evenodd" d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z" fill-rule="evenodd"></path></svg>
+</a>
+<a class="text-gray-400 hover:text-gray-500 dark:hover:text-gray-300" href="#">
+<span class="sr-only">Instagram</span>
+<svg aria-hidden="true" class="h-6 w-6" fill="currentColor" viewbox="0 0 24 24"><path clip-rule="evenodd" d="M12.315 2c2.43 0 2.784.013 3.808.06 1.064.049 1.791.218 2.427.465a4.902 4.902 0 011.772 1.153 4.902 4.902 0 011.153 1.772c.247.636.416 1.363.465 2.427.048 1.024.06 1.378.06 3.808s-.012 2.784-.06 3.808c-.049 1.064-.218 1.791-.465 2.427a4.902 4.902 0 01-1.153 1.772 4.902 4.902 0 01-1.772 1.153c-.636.247-1.363.416-2.427.465-1.024.048-1.378.06-3.808.06s-2.784-.012-3.808-.06c-1.064-.049-1.791-.218-2.427-.465a4.902 4.902 0 01-1.772-1.153 4.902 4.902 0 01-1.153-1.772c-.247-.636-.416-1.363-.465-2.427-.048-1.024-.06-1.378-.06-3.808s.012-2.784.06-3.808c.049-1.064.218-1.791.465-2.427a4.902 4.902 0 011.153-1.772A4.902 4.902 0 016.345 2.525c.636-.247 1.363-.416 2.427-.465C9.791 2.013 10.145 2 12.315 2zm-2.438 1.948c-1.02.046-1.634.21-2.144.407a2.937 2.937 0 00-1.054.748 2.937 2.937 0 00-.748 1.054c-.197.51-.36 1.124-.407 2.144-.046 1.02-.058 1.344-.058 3.71s.012 2.69.058 3.71c.046 1.02.21 1.634.407 2.144a2.937 2.937 0 00.748 1.054 2.937 2.937 0 001.054.748c.51.197 1.124.36 2.144.407 1.02.046 1.344.058 3.71.058s2.69-.012 3.71-.058c1.02-.046 1.634-.21 2.144-.407a2.937 2.937 0 001.054-.748 2.937 2.937 0 00.748-1.054c.197-.51.36-1.124.407-2.144.046-1.02.058-1.344.058-3.71s-.012-2.69-.058-3.71c-.046-1.02-.21-1.634-.407-2.144a2.937 2.937 0 00-.748-1.054 2.937 2.937 0 00-1.054-.748c-.51-.197-1.124-.36-2.144-.407-1.02-.046-1.344-.058-3.71-.058s-2.69.012-3.71.058z" fill-rule="evenodd"></path><path d="M12 8.355a3.645 3.645 0 100 7.29 3.645 3.645 0 000-7.29zM8.355 12a3.645 3.645 0 117.29 0 3.645 3.645 0 01-7.29 0z"></path></svg>
+</a>
+<a class="text-gray-400 hover:text-gray-500 dark:hover:text-gray-300" href="#">
+<span class="sr-only">Twitter</span>
+<svg aria-hidden="true" class="h-6 w-6" fill="currentColor" viewbox="0 0 24 24"><path d="M8.29 20.251c7.547 0 11.675-6.253 11.675-11.675 0-.178 0-.355-.012-.53A8.348 8.348 0 0022 5.92a8.19 8.19 0 01-2.357.646 4.118 4.118 0 001.804-2.27 8.224 8.224 0 01-2.605.996 4.107 4.107 0 00-6.993 3.743 11.65 11.65 0 01-8.457-4.287 4.106 4.106 0 001.27 5.477A4.072 4.072 0 012.8 9.71v.052a4.105 4.105 0 003.292 4.022 4.095 4.095 0 01-1.853.07 4.108 4.108 0 003.834 2.85A8.233 8.233 0 012 18.407a11.616 11.616 0 006.29 1.84"></path></svg>
+</a>
+</div>
+</div>
+</div>
+<div class="mt-8 border-t border-gray-200 dark:border-white/10 pt-8 text-center">
+<p class="text-base text-gray-400 dark:text-gray-500">© 2024 WineStore. Todos los derechos reservados.</p>
+</div>
+</div>
+</footer>
+</div>
+</div>
+</body></html>

@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Vino E-commerce - Iniciar Sesión</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              primary: "#dc1829",
+              "background-light": "#f8f6f6",
+              "background-dark": "#211112",
+            },
+            fontFamily: {
+              display: ["Work Sans", "Noto Sans", "sans-serif"],
+            },
+            borderRadius: {
+              DEFAULT: "0.25rem",
+              lg: "0.5rem",
+              xl: "0.75rem",
+              full: "9999px"
+            },
+          },
+        },
+      };
+    </script>
+<style>
+      .material-symbols-outlined {
+        font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24;
+      }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display">
+<div class="relative flex h-auto min-h-screen w-full flex-col overflow-x-hidden">
+<div class="layout-container flex h-full grow flex-col">
+<div class="flex flex-1 justify-center py-5">
+<div class="layout-content-container flex flex-col w-full max-w-[960px] flex-1">
+<header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-transparent px-10 py-3 dark:border-b-[#472427]">
+<div class="flex items-center gap-4 text-zinc-900 dark:text-white">
+<div class="size-6 text-primary">
+<svg fill="none" viewbox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+<path clip-rule="evenodd" d="M12.0799 24L4 19.2479L9.95537 8.75216L18.04 13.4961L18.0446 4H29.9554L29.96 13.4961L38.0446 8.75216L44 19.2479L35.92 24L44 28.7521L38.0446 39.2479L29.96 34.5039L29.9554 44H18.0446L18.04 34.5039L9.95537 39.2479L4 28.7521L12.0799 24Z" fill="currentColor" fill-rule="evenodd"></path>
+</svg>
+</div>
+<h2 class="text-lg font-bold leading-tight tracking-[-0.015em]">Vino e-commerce</h2>
+</div>
+</header>
+<main class="flex-1">
+<div class="@container">
+<div class="flex flex-col gap-6 p-4 @[864px]:flex-row @[864px]:gap-12 @[864px]:p-10">
+<div class="flex flex-col gap-8 @[864px]:w-1/2 @[864px]:justify-center">
+<div class="flex flex-col gap-2 text-left">
+<h1 class="text-zinc-900 dark:text-white text-4xl font-black leading-tight tracking-[-0.033em] @[480px]:text-5xl">Bienvenido de nuevo</h1>
+<h2 class="text-zinc-600 dark:text-zinc-400 text-sm font-normal leading-normal @[480px]:text-base">Inicia sesión para descubrir nuestra selección exclusiva de vinos.</h2>
+</div>
+<div class="w-full bg-center bg-no-repeat aspect-video bg-cover rounded-lg @[864px]:aspect-auto @[864px]:h-full" data-alt="Una elegante bodega de vinos con barriles de madera y botellas apiladas" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuC-wIQ-PwIF89GY23rbFel-uefbOa_zxOyU7zfRcMtHu1yLedrAsPlz5mJkfpfwmLZvr52MEhoWlfDG76oqO6PUJWAamurX4rPKMFKz-vsauK5zK4TuQJeDOTBrvT4Q-icwnKLyt_29CQ9nbfalqDdlZQzWtQHOXAFtvJeZhNJ5g6Px65mOaoBsCqnHC-qF9btX4IkZ2_W1Czi-P8EpnndeNvneERmsvvIhwKDosspevaJiSGPFsm75eDTGXiRMy4rA16Qvw3rfGjjs');"></div>
+</div>
+<div class="flex flex-col @[864px]:w-1/2">
+<div class="pb-3">
+<div class="flex border-b border-zinc-200 dark:border-[#653438] gap-8">
+<a class="flex flex-col items-center justify-center border-b-[3px] border-b-primary text-zinc-900 dark:text-white pb-[13px] pt-4" href="#">
+<p class="text-sm font-bold leading-normal tracking-[0.015em]">Iniciar Sesión</p>
+</a>
+<a class="flex flex-col items-center justify-center border-b-[3px] border-b-transparent text-zinc-500 dark:text-[#c89398] pb-[13px] pt-4" href="#">
+<p class="text-sm font-bold leading-normal tracking-[0.015em]">Registrarse</p>
+</a>
+</div>
+</div>
+<form class="flex flex-col gap-4 py-6">
+<div class="flex w-full flex-wrap items-end gap-4">
+<label class="flex flex-col min-w-40 flex-1">
+<p class="text-zinc-900 dark:text-white text-base font-medium leading-normal pb-2">Correo Electrónico</p>
+<input class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg border border-zinc-300 bg-zinc-100 placeholder:text-zinc-500 text-zinc-900 focus:outline-0 focus:ring-2 focus:ring-primary/50 focus:border-primary dark:text-white dark:border-[#653438] dark:bg-[#321a1c] dark:focus:border-primary dark:placeholder:text-[#c89398] h-14 p-[15px] text-base font-normal leading-normal" placeholder="tuemail@ejemplo.com" type="email" value=""/>
+</label>
+</div>
+<div class="flex w-full flex-wrap items-end gap-4">
+<label class="flex flex-col min-w-40 flex-1">
+<p class="text-zinc-900 dark:text-white text-base font-medium leading-normal pb-2">Contraseña</p>
+<div class="flex w-full flex-1 items-stretch rounded-lg">
+<input class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg rounded-r-none border-r-0 border border-zinc-300 bg-zinc-100 placeholder:text-zinc-500 text-zinc-900 focus:outline-0 focus:ring-2 focus:ring-primary/50 focus:border-primary dark:text-white dark:border-[#653438] dark:bg-[#321a1c] dark:focus:border-primary dark:placeholder:text-[#c89398] h-14 p-[15px] pr-2 text-base font-normal leading-normal" placeholder="Ingresa tu contraseña" type="password" value=""/>
+<button aria-label="Toggle password visibility" class="text-zinc-500 dark:text-[#c89398] flex border border-zinc-300 dark:border-[#653438] bg-zinc-100 dark:bg-[#321a1c] items-center justify-center pr-[15px] rounded-r-lg border-l-0" type="button">
+<span class="material-symbols-outlined">visibility</span>
+</button>
+</div>
+</label>
+</div>
+<div class="flex justify-between items-center mt-2">
+<div class="flex items-center gap-2">
+<input class="h-4 w-4 rounded border-zinc-300 text-primary focus:ring-primary dark:bg-[#321a1c] dark:border-[#653438]" id="remember-me" type="checkbox"/>
+<label class="text-sm text-zinc-600 dark:text-zinc-400" for="remember-me">Recuérdame</label>
+</div>
+<a class="text-sm font-medium text-primary hover:underline" href="#">¿Olvidaste tu contraseña?</a>
+</div>
+<button class="flex min-w-[84px] w-full cursor-pointer items-center justify-center overflow-hidden rounded-lg h-12 px-5 bg-primary text-white text-base font-bold leading-normal tracking-[0.015em] mt-4">Iniciar Sesión</button>
+</form>
+<div class="flex items-center gap-4 my-4">
+<hr class="flex-grow border-t border-zinc-200 dark:border-[#653438]"/>
+<span class="text-sm text-zinc-500 dark:text-zinc-400">O ingresa con tus redes sociales</span>
+<hr class="flex-grow border-t border-zinc-200 dark:border-[#653438]"/>
+</div>
+<div class="flex flex-col gap-4">
+<button class="flex w-full items-center justify-center gap-3 rounded-lg border border-zinc-300 dark:border-[#653438] bg-transparent py-3 px-4 text-zinc-900 dark:text-white hover:bg-zinc-100 dark:hover:bg-white/10">
+<img class="h-6 w-6" data-alt="Google logo" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC604ekuA5EBrGrZWT18x4-fS3nSvx_QIGyNCpYiL4-zCYlqRj0jr6KIP0r1nMbBRnYuACE6TC3I6rKuqh-6gsR-FDdIQDDxVuOgizsh2JPKFFyQWYUMpWyTnZMt4GB5_8muriEoAC9PsOXeYz1KbPG1bHED6Dv548cQSiPVgcgSbEuVisfz2zm9Qn3iYaGzOGoT_F5Y8Q5Pq3AEVBSss1RoI-Rf0XmExwVWhSH7XPa87p5zZqOHnX89vlp4xljCS4GxG8U-2wBBo7G"/>
+<span class="text-base font-medium">Continuar con Google</span>
+</button>
+<button class="flex w-full items-center justify-center gap-3 rounded-lg border border-zinc-300 dark:border-[#653438] bg-transparent py-3 px-4 text-zinc-900 dark:text-white hover:bg-zinc-100 dark:hover:bg-white/10">
+<img class="h-6 w-6" data-alt="Facebook logo" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD1vIlV4TdCzE7cbCk81KoSt0cqqtqhS8vJD_ueOrTAaq6mOeZl1CSa1AMT24tqzbAnjf3ThBC85dpeG6b0GdFohMNLnLE0c320Gd22rwkpjaeusXQ_LIalTRy8-eVvFFW3lf0Cf1Gohvr6W6IvwhqWvW5YIHUvtffqTcSjE-EPikyvpGYKKylTvzlv2EUzM3xZN7likdpXxjY4fZTyAV-yIsxwHGx99hSC-kWat6WJQk7RCEakm74D9-W_A3J2jHqUmogxbl8b4lot"/>
+<span class="text-base font-medium">Continuar con Facebook</span>
+</button>
+</div>
+<div class="text-center mt-8">
+<a class="text-sm text-zinc-600 dark:text-zinc-400 hover:text-primary dark:hover:text-primary" href="#">Volver a la página de inicio</a>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</div>
+</div>
+</div>
+</body></html>
